@@ -13,6 +13,7 @@ from ..config import Settings, get_settings
 from ..db import get_sessionmaker
 from ..discovery.base import HttpClient
 from ..discovery.geckoterminal import chain_to_network, fetch_pool_trades, fetch_token_top_pool
+from ..discovery.goplus import fetch_token_security, rug_reason
 from ..models import SafetyReport, Signal, Token
 from ..notify.alerts import format_blocked_scam_alert
 from ..notify.format import format_buy_alert
@@ -210,6 +211,7 @@ async def _emit_signals(
 ) -> int:
     created = 0
     trades_calls = 0  # лимит платных trades-вызовов за тик (защита квоты API)
+    rug_calls = 0  # лимит GoPlus-проверок за тик (кэш внутри, free API)
     for token, report in rows:
         mom = moms.get(token.id)
         inp = SignalInput(
@@ -308,6 +310,26 @@ async def _emit_signals(
             decision.confidence = min(
                 1.0, decision.confidence + settings.signal_conf_w_liq_growth * min(1.0, growth)
             )
+
+        # Анти-раг гейт (GoPlus token-security): honeypot / cannot-sell / высокий tax.
+        # Экономно: ≤ rug_max_per_tick проверок за тик (кэш внутри модуля); EVM-сети.
+        # Solana не покрыта → None → не блокируем. Ошибка API → None → fail-open.
+        if (
+            settings.rug_gate_enabled and http is not None
+            and rug_calls < settings.rug_max_per_tick
+        ):
+            rug_calls += 1
+            sec = await fetch_token_security(
+                http, token.chain, token.address, ttl=settings.rug_cache_ttl_seconds
+            )
+            reason = rug_reason(
+                sec,
+                max_buy_tax=settings.rug_max_buy_tax,
+                max_sell_tax=settings.rug_max_sell_tax,
+            )
+            if reason:
+                logger.info("skip %s:%s — раг-гейт: %s", token.chain, token.address, reason)
+                continue
 
         # Свежая перепроверка безопасности перед самой отправкой (анти-скам).
         blocked, fresh = await _recheck_blocks(settings, session, http, token, screen_fn)

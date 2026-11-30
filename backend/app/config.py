@@ -141,6 +141,15 @@ class Settings(BaseSettings):
     # Вклад растущей ликвидности (current > first_liquidity) в уверенность.
     signal_conf_w_liq_growth: float = Field(default=0.08, alias="SIGNAL_CONF_W_LIQ_GROWTH")
 
+    # --- Анти-раг гейт (GoPlus token-security) перед эмиссией сигнала ---
+    # Блокирует honeypot / cannot-sell / высокий sell/buy-tax на EVM (BSC и др.) —
+    # это ~80% наших paper-убытков. Solana не покрыта (fail-open). Ошибка API → fail-open.
+    rug_gate_enabled: bool = Field(default=False, alias="RUG_GATE_ENABLED")
+    rug_max_sell_tax: float = Field(default=0.10, alias="RUG_MAX_SELL_TAX")
+    rug_max_buy_tax: float = Field(default=0.10, alias="RUG_MAX_BUY_TAX")
+    rug_cache_ttl_seconds: float = Field(default=1800.0, alias="RUG_CACHE_TTL_SECONDS")
+    rug_max_per_tick: int = Field(default=20, alias="RUG_MAX_PER_TICK")
+
     # Smart-money на входе: опциональный гейт (выкл) + вклад в уверенность.
     signal_require_smart_money: bool = Field(default=False, alias="SIGNAL_REQUIRE_SMART_MONEY")
     signal_min_smart_wallets: int = Field(default=2, alias="SIGNAL_MIN_SMART_WALLETS")
