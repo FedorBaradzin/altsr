@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Амбассадорам ALTSR — партнёрская программа 10–50%</title>
+<meta name="description" content="Рекомендуй ALTSR и получай 10–50% рекуррентно с каждого платежа приглашённых. Твоей аудитории — −5% на тариф. Выплаты в USDT.">
+<meta property="og:title" content="Амбассадорам ALTSR — 10–50% рекуррентно">
+<meta property="og:description" content="Приведи аудиторию один раз — получай долю с их подписок, пока они платят. −5% для твоей аудитории. Выплаты в USDT.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05060B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05060B; --bg2:#0A0C16; --panel:rgba(20,25,44,.55); --bd:rgba(130,150,210,.14);
+  --violet:#8B5CF6; --cyan:#22D3EE; --pass:#34D399; --warn:#FBBF24;
+  --tx:#EAF0FF; --mut:#9AA6C4; --dim:#66708C;
+  --grad:linear-gradient(100deg,#8B5CF6,#22D3EE);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(900px 600px at 15% -5%,rgba(139,92,246,.18),transparent 60%),
+  radial-gradient(1000px 700px at 95% 10%,rgba(34,211,238,.14),transparent 55%),
+  radial-gradient(800px 800px at 50% 110%,rgba(139,92,246,.10),transparent 60%),var(--bg)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3,.num{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel{background:var(--panel);border:1px solid var(--bd);border-radius:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:13px 22px;border-radius:12px;border:1px solid transparent;cursor:pointer;transition:.18s;white-space:nowrap}
+.btn-primary{background:var(--grad);color:#0a0a12;box-shadow:0 8px 30px rgba(139,92,246,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 38px rgba(139,92,246,.5)}
+.btn-ghost{background:rgba(130,150,210,.08);border-color:var(--bd);color:var(--tx)}
+.btn-ghost:hover{border-color:var(--violet);color:#fff}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--cyan);background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.2);padding:6px 12px;border-radius:999px}
+.sec{padding:76px 0}
+.sec h2{font-size:clamp(26px,4vw,40px);font-weight:700;line-height:1.1}
+.sec .lead{color:var(--mut);font-size:17px;margin-top:14px;max-width:640px}
+.disc{color:var(--dim);font-size:12.5px;margin-top:14px;line-height:1.5}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(5,6,11,.72);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+.nav{display:flex;align-items:center;gap:22px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:700;font-size:18px}
+.logo .mk{width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;color:#0a0a12;font-weight:700}
+.logo small{display:block;font-family:Inter;font-weight:500;font-size:10.5px;color:var(--dim);letter-spacing:.02em}
+.nav .links{display:flex;gap:20px;margin-left:14px}
+.nav .links a{color:var(--mut);font-size:14px;font-weight:500}
+.nav .links a:hover{color:var(--tx)}
+.nav .sp{flex:1}
+.lang{display:flex;border:1px solid var(--bd);border-radius:9px;overflow:hidden}
+.lang button{background:transparent;border:0;color:var(--dim);font:600 12px Inter;padding:7px 10px;cursor:pointer}
+.lang button.on{background:rgba(139,92,246,.2);color:#fff}
+
+/* hero */
+.hero{padding:70px 0 40px}
+.hero h1{font-size:clamp(34px,6.4vw,62px);font-weight:700;line-height:1.04;margin:18px 0 0}
+.hero p.sub{color:var(--mut);font-size:18px;margin-top:18px;max-width:600px}
+.hbul{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 28px}
+.hbul span{display:flex;align-items:center;gap:8px;color:var(--tx);font-size:14.5px;font-weight:500}
+.hbul span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--grad)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.stat{padding:20px}
+.stat .n{font-family:'Space Grotesk';font-size:24px;font-weight:700}
+.stat .l{color:var(--mut);font-size:13px;margin-top:4px}
+.heroGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.incomeCard{padding:26px}
+.incomeCard .tag{color:var(--cyan);font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.incomeCard .big{font-family:'Space Grotesk';font-size:46px;font-weight:700;margin:6px 0 2px}
+.incomeCard .f{color:var(--mut);font-size:13.5px;font-family:'Space Grotesk'}
+.steps4{list-style:none;margin:18px 0 0;display:grid;gap:10px}
+.steps4 li{display:flex;gap:11px;color:var(--mut);font-size:13.5px}
+.steps4 li b{color:var(--tx);font-weight:600}
+.steps4 .i{flex:0 0 22px;height:22px;border-radius:7px;background:rgba(139,92,246,.16);border:1px solid var(--bd);display:grid;place-items:center;font:700 12px 'Space Grotesk';color:var(--violet)}
+
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}
+.card{padding:22px}
+.card .ic{width:42px;height:42px;border-radius:11px;background:rgba(139,92,246,.14);border:1px solid var(--bd);display:grid;place-items:center;font-size:20px;margin-bottom:14px}
+.card h3{font-size:17px;font-weight:600}
+.card p{color:var(--mut);font-size:14px;margin-top:7px}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;margin-top:34px;font-size:14.5px;overflow:hidden;border-radius:16px}
+.tbl th,.tbl td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--bd)}
+.tbl thead th{background:rgba(130,150,210,.06);color:var(--mut);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
+.tbl td .rate{font-family:'Space Grotesk';font-weight:700}
+.tbl tr.ind td{background:rgba(139,92,246,.09)}
+.tbl tr.ind .rate{color:var(--violet)}
+.badge-ind{font-size:10.5px;font-weight:700;color:var(--violet);border:1px solid rgba(139,92,246,.4);border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px;padding:28px}
+.calc .ctl{margin-bottom:22px}
+.calc label{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mut);margin-bottom:9px}
+.calc label b{color:var(--tx);font-family:'Space Grotesk'}
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:6px;background:rgba(130,150,210,.18);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--grad);cursor:pointer;box-shadow:0 2px 10px rgba(139,92,246,.6)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#8B5CF6;cursor:pointer}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;background:rgba(130,150,210,.08);border:1px solid var(--bd);color:var(--mut);border-radius:10px;padding:11px;font:600 14px Inter;cursor:pointer;transition:.15s}
+.seg button.on{background:rgba(139,92,246,.18);border-color:var(--violet);color:#fff}
+.calcOut{display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--bd);padding-left:28px}
+.calcOut .om{color:var(--mut);font-size:13px}
+.calcOut .ov{font-family:'Space Grotesk';font-size:44px;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+.calcOut .oy{color:var(--mut);font-size:15px;margin-top:6px}
+.calcOut .orate{color:var(--cyan);font-size:13px;margin-top:10px;font-weight:600}
+
+/* platform */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.pfeat{padding:18px}
+.pfeat .ic{font-size:22px;margin-bottom:10px}
+.pfeat h3{font-size:14.5px;font-weight:600}
+.pfeat p{color:var(--mut);font-size:12.5px;margin-top:5px}
+.plans{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.plan{flex:1;min-width:150px;padding:16px 18px;text-align:center}
+.plan .pn{font-weight:600;font-size:14px}
+.plan .pp{font-family:'Space Grotesk';font-size:26px;font-weight:700;margin-top:4px}
+.plan .pp small{font-size:13px;color:var(--mut);font-weight:400}
+
+/* steps */
+.howg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}
+.how{padding:24px;position:relative}
+.how .st{font-family:'Space Grotesk';font-size:40px;font-weight:700;color:rgba(139,92,246,.25);line-height:1}
+.how h3{font-size:17px;font-weight:600;margin-top:8px}
+.how p{color:var(--mut);font-size:14px;margin-top:7px}
+
+/* faq */
+.faq{margin-top:32px;display:grid;gap:12px}
+.faq details{padding:18px 20px;cursor:pointer}
+.faq summary{font-weight:600;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--violet);font-size:22px;font-family:'Space Grotesk'}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--mut);font-size:14px;margin-top:12px}
+
+/* closing */
+.closing{text-align:center;padding:60px 30px;margin-top:20px;background:
+  radial-gradient(600px 300px at 50% 0%,rgba(139,92,246,.2),transparent 70%),var(--panel)}
+.closing h2{font-size:clamp(26px,4vw,38px)}
+.closing .cta-row{justify-content:center;margin-top:24px}
+
+footer{border-top:1px solid var(--bd);padding:30px 0;margin-top:70px}
+.foot{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;color:var(--dim);font-size:13px}
+.foot a{color:var(--mut)}
+.legal{color:var(--dim);font-size:12px;margin-top:14px;line-height:1.6;max-width:820px}
+
+@media(max-width:820px){
+  .nav .links{display:none}
+  .heroGrid,.calc{grid-template-columns:1fr}
+  .calcOut{border-left:0;border-top:1px solid var(--bd);padding-left:0;padding-top:22px;margin-top:4px}
+  .grid3,.grid4,.howg{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr}
+}
+@media(max-width:520px){.grid3,.grid4,.howg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/"><span class="mk">A</span><span>ALTSR<small data-i>Early Crypto Radar</small></span></a>
+    <nav class="links">
+      <a href="#why" data-i>Почему выгодно</a>
+      <a href="#rates" data-i>Ставки</a>
+      <a href="#calc" data-i>Калькулятор</a>
+      <a href="#platform" data-i>Платформа</a>
+      <a href="#faq" data-i>FAQ</a>
+    </nav>
+    <span class="sp"></span>
+    <div class="lang"><button id="lru" class="on" onclick="setLang('ru')">RU</button><button id="len" onclick="setLang('en')">EN</button></div>
+    <a class="btn btn-ghost" href="/account" data-i>Войти</a>
+    <a class="btn btn-primary" href="/account/referral" data-i>Стать амбассадором</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero wrap">
+  <div class="heroGrid">
+    <div>
+      <span class="eyebrow"><b>10–50%</b> · <span data-i>рекуррентно с каждого платежа</span></span>
+      <h1 data-i>Рекомендуй ALTSR. <span class="grad">Получай процент</span> с каждого платежа.</h1>
+      <p class="sub" data-i>Приведи аудиторию один раз — и получай долю с их подписок, пока они платят. Это рекуррентный доход, а не разовый бонус.</p>
+      <div class="hbul">
+        <span data-i>Процент с каждого месячного платежа</span>
+        <span data-i>Выплаты в USDT</span>
+        <span data-i>−5% для твоей аудитории</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/account/referral" data-i>Стать амбассадором</a>
+        <a class="btn btn-ghost" href="#calc" data-i>Посчитать доход</a>
+      </div>
+      <div class="stats">
+        <div class="stat panel"><div class="n grad">до 50%</div><div class="l" data-i>индивидуальная ставка</div></div>
+        <div class="stat panel"><div class="n grad">USDT</div><div class="l" data-i>выплаты партнёрам</div></div>
+        <div class="stat panel"><div class="n grad">−5%</div><div class="l" data-i>скидка твоей аудитории</div></div>
+      </div>
+    </div>
+    <div class="incomeCard panel">
+      <div class="tag" data-i>Пример дохода партнёра · рекуррентно</div>
+      <div class="big grad" id="heroBig">$4 450</div>
+      <div class="f" data-i>100 активных рефералов × Autonomous $89 × 50%</div>
+      <ul class="steps4">
+        <li><span class="i">1</span><span><b data-i>Индивидуальная ставка 50%</b> <span data-i>— для партнёров с сильным трафиком</span></span></li>
+        <li><span class="i">2</span><span data-i><b>~100 активных</b> платящих рефералов на Autonomous</span></li>
+        <li><span class="i">3</span><span data-i><b>≈ $4 450/мес</b> рекуррентно, пока они платят</span></li>
+        <li><span class="i">4</span><span data-i>Масштабируй базу или ставку — доход растёт</span></li>
+      </ul>
+      <p class="disc" data-i>Пример для крупных партнёров. Это расчёт, а не гарантия дохода.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec wrap" id="why">
+  <span class="eyebrow" data-i>Почему это выгодно</span>
+  <h2 data-i>Доход, который <span class="grad">растёт сам</span></h2>
+  <div class="grid3">
+    <div class="card panel"><div class="ic">♾️</div><h3 data-i>Пассивный доход</h3><p data-i>Процент с каждой месячной подписки приглашённого — и чем больше база, тем больше поступает каждый месяц.</p></div>
+    <div class="card panel"><div class="ic">📈</div><h3 data-i>Ставка на всю базу</h3><p data-i>Поднялся на уровень выше — новая ставка применяется ко ВСЕМ твоим активным рефералам, а не только к новым.</p></div>
+    <div class="card panel"><div class="ic">🎁</div><h3 data-i>Оффер для аудитории</h3><p data-i>Переходящие по твоей ссылке получают −5% на любой тариф. Легче рекомендовать, выше конверсия.</p></div>
+    <div class="card panel"><div class="ic">💸</div><h3 data-i>Выплаты в USDT</h3><p data-i>Запрос выплаты прямо из кабинета, обработка вручную. Баланс и начисления видны прозрачно.</p></div>
+    <div class="card panel"><div class="ic">🔗</div><h3 data-i>Готовые инструменты</h3><p data-i>Личная реф-ссылка, копирование в один клик, статистика: всего / активных / заработано / баланс.</p></div>
+    <div class="card panel"><div class="ic">🛡️</div><h3 data-i>Честный продукт</h3><p data-i>ALTSR — ранний радар на реальных ончейн-данных с анти-скам проверкой. Рекомендуешь то, что работает по-настоящему.</p></div>
+  </div>
+</section>
+
+<!-- RATES -->
+<section class="sec wrap" id="rates">
+  <span class="eyebrow" data-i>Уровни и ставки</span>
+  <h2 data-i>Чем больше активных рефералов — <span class="grad">тем выше ставка</span></h2>
+  <p class="lead" data-i>Ставка повышается автоматически по числу активных платящих рефералов. Выше 30% — индивидуально, для топ-партнёров.</p>
+  <table class="tbl panel">
+    <thead><tr><th data-i>Уровень</th><th data-i>Активных рефералов</th><th data-i>Ставка</th></tr></thead>
+    <tbody>
+      <tr><td>Starter</td><td data-i>1–4</td><td class="rate">10%</td></tr>
+      <tr><td>Bronze</td><td data-i>5–9</td><td class="rate">15%</td></tr>
+      <tr><td>Silver</td><td data-i>10–24</td><td class="rate">20%</td></tr>
+      <tr><td>Gold</td><td data-i>25+ <span style="color:var(--dim)">(авто-потолок)</span></td><td class="rate">30%</td></tr>
+      <tr class="ind"><td>Individual <span class="badge-ind">TOP</span></td><td data-i>по запросу · топ-трафик / медиа</td><td class="rate">30–50%</td></tr>
+    </tbody>
+  </table>
+  <p class="disc" data-i>«Активный реферал» — приглашённый с хотя бы одним оплаченным платежом. Авто-ставка до 30%; 30–50% назначается вручную для крупных партнёров.</p>
+</section>
+
+<!-- CALC -->
+<section class="sec wrap" id="calc">
+  <span class="eyebrow" data-i>Калькулятор</span>
+  <h2 data-i>Посчитай свой <span class="grad">рекуррентный доход</span></h2>
+  <div class="calc panel">
+    <div>
+      <div class="ctl">
+        <label><span data-i>Активных рефералов</span><b id="vR">100</b></label>
+        <input type="range" id="sR" min="1" max="300" value="100" oninput="calc()">
+      </div>
+      <div class="ctl">
+        <label data-i>Тариф реферала</label>
+        <div class="seg"><button id="pPro" onclick="setPlan(49,this)">Pro $49</button><button id="pAut" class="on" onclick="setPlan(89,this)">Autonomous $89</button></div>
+      </div>
+      <div class="ctl">
+        <label><span data-i>Твоя ставка</span><b id="vRate">50%</b></label>
+        <input type="range" id="sRate" min="10" max="50" step="5" value="50" oninput="calc()">
+      </div>
+      <p class="disc" data-i>До 30% — авто по числу рефералов. 30–50% — индивидуально для топ-партнёров.</p>
+    </div>
+    <div class="calcOut">
+      <div class="om" data-i>Доход в месяц (рекуррентно)</div>
+      <div class="ov" id="oM">$4 450</div>
+      <div class="oy" id="oY" data-i>≈ $53 400 в год</div>
+      <div class="orate" id="oRate"></div>
+      <p class="disc" data-i>Примерный расчёт без учёта −5% скидки аудитории. Не гарантия дохода.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXAMPLES -->
+<section class="sec wrap">
+  <span class="eyebrow" data-i>Примеры</span>
+  <h2 data-i>Сколько выходит на <span class="grad">Autonomous $89</span></h2>
+  <table class="tbl panel">
+    <thead><tr><th data-i>Уровень · ставка</th><th data-i>База рефералов</th><th data-i>В месяц</th><th data-i>В год</th></tr></thead>
+    <tbody>
+      <tr><td>Silver · 20%</td><td>10</td><td>$178</td><td>≈ $2 136</td></tr>
+      <tr><td>Gold · 30%</td><td>25</td><td>$668</td><td>≈ $8 010</td></tr>
+      <tr class="ind"><td>Individual · 40%</td><td>50</td><td>$1 780</td><td>≈ $21 360</td></tr>
+      <tr class="ind"><td>Individual · 50%</td><td>100</td><td>$4 450</td><td>≈ $53 400</td></tr>
+      <tr class="ind"><td>Individual · 50%</td><td>200</td><td>$8 900</td><td>≈ $106 800</td></tr>
+    </tbody>
+  </table>
+  <p class="disc" data-i>Расчёт при тарифе Autonomous $89/мес. Реальный доход зависит от того, сколько рефералов остаются платящими. Это пример, не обещание.</p>
+</section>
+
+<!-- TWO-SIDED -->
+<section class="sec wrap">
+  <div class="grid3" style="margin-top:0">
+    <div class="card panel"><div class="ic">🤝</div><h3 data-i>Выгода обеим сторонам</h3><p data-i>Новые пользователи по твоей ссылке получают −5% на тариф. Твоя комиссия считается от реально оплаченной суммы.</p></div>
+    <div class="card panel"><div class="ic">📌</div><h3 data-i>Привязка навсегда</h3><p data-i>После регистрации реферал закрепляется за твоим аккаунтом. Его последующие подписки продолжают приносить тебе процент.</p></div>
+    <div class="card panel"><div class="ic">🧾</div><h3 data-i>Прозрачность</h3><p data-i>Каждое начисление привязано к конкретному платежу (анти-дубль). В кабинете видно заработано, в ожидании и выплачено.</p></div>
+  </div>
+</section>
+
+<!-- PLATFORM -->
+<section class="sec wrap" id="platform">
+  <span class="eyebrow" data-i>Что ты рекомендуешь</span>
+  <h2>ALTSR — <span class="grad" data-i>ранний крипто-радар</span></h2>
+  <p class="lead" data-i>Платформа находит новые токены рано и проверяет их на скам — на реальных ончейн-данных. Это продукт, который не стыдно рекомендовать.</p>
+  <div class="grid4">
+    <div class="pfeat panel"><div class="ic">📡</div><h3 data-i>Ранний радар</h3><p data-i>Новые пулы и токены в первые минуты по нескольким сетям.</p></div>
+    <div class="pfeat panel"><div class="ic">🛡️</div><h3 data-i>Анти-скам скоринг</h3><p data-i>Каждый токен — вердикт PASS / REVIEW / BLOCK по проверкам безопасности.</p></div>
+    <div class="pfeat panel"><div class="ic">⚡</div><h3 data-i>Сигналы BUY</h3><p data-i>Только прошедшие проверки токены с перевесом покупок и уверенностью сигнала.</p></div>
+    <div class="pfeat panel"><div class="ic">🤖</div><h3 data-i>Paper-автоторговля</h3><p data-i>Автоторговля в режиме симуляции (paper) — без риска реальными деньгами.</p></div>
+    <div class="pfeat panel"><div class="ic">📈</div><h3 data-i>Реальные графики</h3><p data-i>Ончейн-свечи и движение цены прямо в ленте.</p></div>
+    <div class="pfeat panel"><div class="ic">🌐</div><h3 data-i>Мульти-сеть</h3><p data-i>Solana, BNB Chain, Base, Ethereum в одном радаре.</p></div>
+    <div class="pfeat panel"><div class="ic">🔔</div><h3 data-i>Алерты</h3><p data-i>Уведомления по токенам и сигналам (в т.ч. Telegram на платных тарифах).</p></div>
+    <div class="pfeat panel"><div class="ic">🧠</div><h3 data-i>Разбивка сигналов</h3><p data-i>Прозрачная воронка: почему токен прошёл или не прошёл фильтры.</p></div>
+  </div>
+  <div class="plans">
+    <div class="plan panel"><div class="pn">Free</div><div class="pp">$0</div></div>
+    <div class="plan panel"><div class="pn">Pro</div><div class="pp">$49<small>/мес</small></div></div>
+    <div class="plan panel" style="border-color:rgba(139,92,246,.4)"><div class="pn grad">Autonomous</div><div class="pp">$89<small>/мес</small></div></div>
+  </div>
+  <p class="disc" data-i>Автоторговля работает как симуляция (paper). ALTSR — инструмент анализа и раннего обнаружения, не инвест-совет и не обещание прибыли.</p>
+</section>
+
+<!-- HOW -->
+<section class="sec wrap" id="how">
+  <span class="eyebrow" data-i>Как начать</span>
+  <h2 data-i>Три шага до <span class="grad">первой выплаты</span></h2>
+  <div class="howg">
+    <div class="how panel"><div class="st">01</div><h3 data-i>Зарегистрируйся</h3><p data-i>Создай аккаунт и открой раздел «Рефералы» в кабинете — там появится твоя партнёрская ссылка.</p></div>
+    <div class="how panel"><div class="st">02</div><h3 data-i>Делись ссылкой</h3><p data-i>Публикуй её в блоге, канале, сторис. Аудитория получает −5%, ты — процент с их подписок.</p></div>
+    <div class="how panel"><div class="st">03</div><h3 data-i>Получай USDT</h3><p data-i>Следи за статистикой и запрашивай выплату из кабинета. Больше база — выше ставка.</p></div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="wrap">
+  <div class="closing panel">
+    <span class="eyebrow" data-i>Готов начать?</span>
+    <h2 data-i>Построй <span class="grad">рекуррентный доход</span> на рекомендациях ALTSR</h2>
+    <p class="lead" style="margin:14px auto 0" data-i>10–50% с каждого платежа · рекуррентно · выплаты в USDT · −5% твоей аудитории.</p>
+    <div class="cta-row"><a class="btn btn-primary" href="/account/referral" data-i>Стать амбассадором</a></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec wrap" id="faq">
+  <span class="eyebrow">FAQ</span>
+  <h2 data-i>Частые вопросы</h2>
+  <div class="faq">
+    <details class="panel"><summary data-i>Это разовый бонус или постоянный доход?</summary><p data-i>Постоянный. Ты получаешь процент с КАЖДОГО месячного платежа приглашённого, пока он остаётся платящим. Чем больше активная база — тем больше дохода каждый месяц.</p></details>
+    <details class="panel"><summary data-i>Как поднять ставку до 50%?</summary><p data-i>До 30% ставка растёт автоматически по числу активных рефералов (25+ = 30%). Ставка 30–50% назначается вручную для партнёров с крупным трафиком или медиа — по запросу через кабинет.</p></details>
+    <details class="panel"><summary data-i>Когда и как выплаты?</summary><p data-i>Выплаты в USDT по запросу из раздела «Рефералы». Заявки обрабатываются вручную; статус (в ожидании / выплачено) виден в кабинете. Начисление идёт автоматически после реального платежа реферала.</p></details>
+    <details class="panel"><summary data-i>Что получает моя аудитория?</summary><p data-i>−5% на любой платный тариф при переходе по твоей ссылке. Твоя комиссия при этом считается от реально оплаченной (со скидкой) суммы.</p></details>
+    <details class="panel"><summary data-i>Вы обещаете, что люди заработают на торговле?</summary><p data-i>Нет. ALTSR — инструмент раннего обнаружения и анализа на реальных ончейн-данных; автоторговля работает как симуляция (paper). Мы не обещаем прибыль от торговли, и цифры дохода амбассадора — это расчёты, а не гарантии.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="/"><span class="mk">A</span><span>ALTSR</span></a>
+      <a href="/" data-i>На главную</a>
+    </div>
+    <p class="legal" data-i>Цифры дохода на этой странице — иллюстративные расчёты, а не гарантия. Индивидуальная ставка 30–50% назначается на усмотрение платформы. ALTSR — инструмент анализа раннего рынка, не инвестиционный совет; автоторговля — симуляция (paper). Выплаты могут потребовать верификации. PASS ≠ «вырастет». DYOR.</p>
+  </div>
+</footer>
+
+<script>
+var I18N={
+ "Early Crypto Radar":"Early Crypto Radar",
+ "Почему выгодно":"Why us","Ставки":"Rates","Калькулятор":"Calculator","Платформа":"Platform",
+ "Войти":"Log in","Стать амбассадором":"Become an ambassador",
+ "рекуррентно с каждого платежа":"recurring on every payment",
+ "Рекомендуй ALTSR. <span class=\"grad\">Получай процент</span> с каждого платежа.":"Recommend ALTSR. <span class=\"grad\">Earn a percentage</span> of every payment.",
+ "Приведи аудиторию один раз — и получай долю с их подписок, пока они платят. Это рекуррентный доход, а не разовый бонус.":"Bring your audience once and earn a share of their subscriptions for as long as they keep paying — recurring income, not a one-time bonus.",
+ "Процент с каждого месячного платежа":"A percentage of every monthly payment",
+ "Выплаты в USDT":"USDT payouts","−5% для твоей аудитории":"−5% for your audience",
+ "Посчитать доход":"Calculate income",
+ "индивидуальная ставка":"individual rate","выплаты партнёрам":"payouts to partners","скидка твоей аудитории":"discount for your audience",
+ "Пример дохода партнёра · рекуррентно":"Partner income example · recurring",
+ "100 активных рефералов × Autonomous $89 × 50%":"100 active referrals × Autonomous $89 × 50%",
+ "Индивидуальная ставка 50%":"Individual rate 50%","— для партнёров с сильным трафиком":"— for high-traffic partners",
+ "<b>~100 активных</b> платящих рефералов на Autonomous":"<b>~100 active</b> paying referrals on Autonomous",
+ "<b>≈ $4 450/мес</b> рекуррентно, пока они платят":"<b>≈ $4,450/mo</b> recurring, while they keep paying",
+ "Масштабируй базу или ставку — доход растёт":"Scale the base or the rate — income grows",
+ "Пример для крупных партнёров. Это расчёт, а не гарантия дохода.":"An example for large partners. An estimate, not a guarantee.",
+ "Почему это выгодно":"Why it pays",
+ "Доход, который <span class=\"grad\">растёт сам</span>":"Income that <span class=\"grad\">grows on its own</span>",
+ "Пассивный доход":"Passive income",
+ "Процент с каждой месячной подписки приглашённого — и чем больше база, тем больше поступает каждый месяц.":"A percentage of each referral's monthly subscription — the bigger the base, the more comes in every month.",
+ "Ставка на всю базу":"Rate on the whole base",
+ "Поднялся на уровень выше — новая ставка применяется ко ВСЕМ твоим активным рефералам, а не только к новым.":"Move up a tier and the higher rate applies to ALL your active referrals, not just new ones.",
+ "Оффер для аудитории":"Offer for your audience",
+ "Переходящие по твоей ссылке получают −5% на любой тариф. Легче рекомендовать, выше конверсия.":"Visitors via your link get −5% on any plan. Easier to recommend, higher conversion.",
+ "Запрос выплаты прямо из кабинета, обработка вручную. Баланс и начисления видны прозрачно.":"Request payouts from your dashboard, processed manually. Balance and earnings shown transparently.",
+ "Готовые инструменты":"Ready-made tools",
+ "Личная реф-ссылка, копирование в один клик, статистика: всего / активных / заработано / баланс.":"Personal referral link, one-click copy, and stats: total / active / earned / balance.",
+ "Честный продукт":"An honest product",
+ "ALTSR — ранний радар на реальных ончейн-данных с анти-скам проверкой. Рекомендуешь то, что работает по-настоящему.":"ALTSR is an early radar on real on-chain data with anti-scam screening. You recommend something that genuinely works.",
+ "Уровни и ставки":"Tiers & rates",
+ "Чем больше активных рефералов — <span class=\"grad\">тем выше ставка</span>":"The more active referrals — <span class=\"grad\">the higher the rate</span>",
+ "Ставка повышается автоматически по числу активных платящих рефералов. Выше 30% — индивидуально, для топ-партнёров.":"The rate rises automatically with the number of active paying referrals. Above 30% is individual, for top partners.",
+ "Уровень":"Tier","Активных рефералов":"Active referrals","Ставка":"Rate",
+ "1–4":"1–4","5–9":"5–9","10–24":"10–24","25+ <span style=\"color:var(--dim)\">(авто-потолок)</span>":"25+ <span style=\"color:var(--dim)\">(auto cap)</span>",
+ "по запросу · топ-трафик / медиа":"by request · top traffic / media",
+ "«Активный реферал» — приглашённый с хотя бы одним оплаченным платежом. Авто-ставка до 30%; 30–50% назначается вручную для крупных партнёров.":"An \"active referral\" is an invitee with at least one completed payment. Auto rate up to 30%; 30–50% is assigned manually for large partners.",
+ "Посчитай свой <span class=\"grad\">рекуррентный доход</span>":"Calculate your <span class=\"grad\">recurring income</span>",
+ "Активных рефералов":"Active referrals","Тариф реферала":"Referral plan","Твоя ставка":"Your rate",
+ "До 30% — авто по числу рефералов. 30–50% — индивидуально для топ-партнёров.":"Up to 30% is automatic by referral count. 30–50% is individual for top partners.",
+ "Доход в месяц (рекуррентно)":"Income per month (recurring)","≈ $53 400 в год":"≈ $53,400 per year",
+ "Примерный расчёт без учёта −5% скидки аудитории. Не гарантия дохода.":"Rough estimate, excluding the −5% audience discount. Not a guarantee.",
+ "Примеры":"Examples",
+ "Сколько выходит на <span class=\"grad\">Autonomous $89</span>":"What it comes to on <span class=\"grad\">Autonomous $89</span>",
+ "База рефералов":"Referral base","В месяц":"Monthly","В год":"Yearly",
+ "Расчёт при тарифе Autonomous $89/мес. Реальный доход зависит от того, сколько рефералов остаются платящими. Это пример, не обещание.":"Calculated at Autonomous $89/mo. Actual income depends on how many referrals keep paying. An example, not a promise.",
+ "Выгода обеим сторонам":"Benefits both sides",
+ "Новые пользователи по твоей ссылке получают −5% на тариф. Твоя комиссия считается от реально оплаченной суммы.":"New users via your link get −5% on their plan. Your commission is calculated on the amount actually paid.",
+ "Привязка навсегда":"Linked for good",
+ "После регистрации реферал закрепляется за твоим аккаунтом. Его последующие подписки продолжают приносить тебе процент.":"After sign-up the referral is permanently linked to your account. Their later subscriptions keep paying you.",
+ "Прозрачность":"Transparency",
+ "Каждое начисление привязано к конкретному платежу (анти-дубль). В кабинете видно заработано, в ожидании и выплачено.":"Every credit is tied to a specific payment (no double-counting). The dashboard shows earned, pending and paid.",
+ "Что ты рекомендуешь":"What you recommend",
+ "ранний крипто-радар":"early crypto radar",
+ "Платформа находит новые токены рано и проверяет их на скам — на реальных ончейн-данных. Это продукт, который не стыдно рекомендовать.":"The platform finds new tokens early and screens them for scams — on real on-chain data. A product worth recommending.",
+ "Ранний радар":"Early radar","Новые пулы и токены в первые минуты по нескольким сетям.":"New pools and tokens in the first minutes across several chains.",
+ "Анти-скам скоринг":"Anti-scam scoring","Каждый токен — вердикт PASS / REVIEW / BLOCK по проверкам безопасности.":"Every token gets a PASS / REVIEW / BLOCK verdict from safety checks.",
+ "Сигналы BUY":"BUY signals","Только прошедшие проверки токены с перевесом покупок и уверенностью сигнала.":"Only screened tokens with buy pressure and a signal confidence.",
+ "Paper-автоторговля":"Paper auto-trading","Автоторговля в режиме симуляции (paper) — без риска реальными деньгами.":"Auto-trading in simulation (paper) mode — no real-money risk.",
+ "Реальные графики":"Real charts","Ончейн-свечи и движение цены прямо в ленте.":"On-chain candles and price action right in the feed.",
+ "Мульти-сеть":"Multi-chain","Solana, BNB Chain, Base, Ethereum в одном радаре.":"Solana, BNB Chain, Base, Ethereum in one radar.",
+ "Алерты":"Alerts","Уведомления по токенам и сигналам (в т.ч. Telegram на платных тарифах).":"Token and signal alerts (incl. Telegram on paid plans).",
+ "Разбивка сигналов":"Signal breakdown","Прозрачная воронка: почему токен прошёл или не прошёл фильтры.":"A transparent funnel: why a token passed or failed the filters.",
+ "Автоторговля работает как симуляция (paper). ALTSR — инструмент анализа и раннего обнаружения, не инвест-совет и не обещание прибыли.":"Auto-trading runs as a simulation (paper). ALTSR is an analysis and early-detection tool, not investment advice or a profit promise.",
+ "Как начать":"How to start",
+ "Три шага до <span class=\"grad\">первой выплаты</span>":"Three steps to your <span class=\"grad\">first payout</span>",
+ "Зарегистрируйся":"Sign up","Создай аккаунт и открой раздел «Рефералы» в кабинете — там появится твоя партнёрская ссылка.":"Create an account and open the \"Referrals\" section in your dashboard — your partner link appears there.",
+ "Делись ссылкой":"Share your link","Публикуй её в блоге, канале, сторис. Аудитория получает −5%, ты — процент с их подписок.":"Post it on your blog, channel, stories. Your audience gets −5%, you get a percentage of their subscriptions.",
+ "Получай USDT":"Get USDT","Следи за статистикой и запрашивай выплату из кабинета. Больше база — выше ставка.":"Track your stats and request payouts from the dashboard. A bigger base means a higher rate.",
+ "Готов начать?":"Ready to start?",
+ "Построй <span class=\"grad\">рекуррентный доход</span> на рекомендациях ALTSR":"Build <span class=\"grad\">recurring income</span> by recommending ALTSR",
+ "10–50% с каждого платежа · рекуррентно · выплаты в USDT · −5% твоей аудитории.":"10–50% on every payment · recurring · USDT payouts · −5% for your audience.",
+ "Частые вопросы":"FAQ",
+ "Это разовый бонус или постоянный доход?":"Is it a one-time bonus or ongoing income?",
+ "Постоянный. Ты получаешь процент с КАЖДОГО месячного платежа приглашённого, пока он остаётся платящим. Чем больше активная база — тем больше дохода каждый месяц.":"Ongoing. You earn a percentage of EVERY monthly payment from your referral, for as long as they keep paying. The bigger the active base, the more income each month.",
+ "Как поднять ставку до 50%?":"How do you raise the rate to 50%?",
+ "До 30% ставка растёт автоматически по числу активных рефералов (25+ = 30%). Ставка 30–50% назначается вручную для партнёров с крупным трафиком или медиа — по запросу через кабинет.":"Up to 30% the rate grows automatically by active referral count (25+ = 30%). A 30–50% rate is assigned manually for partners with large traffic or media — by request via the dashboard.",
+ "Когда и как выплаты?":"When and how are payouts?",
+ "Выплаты в USDT по запросу из раздела «Рефералы». Заявки обрабатываются вручную; статус (в ожидании / выплачено) виден в кабинете. Начисление идёт автоматически после реального платежа реферала.":"USDT payouts on request from the \"Referrals\" section. Requests are processed manually; status (pending / paid) is visible in the dashboard. Commission is credited automatically after a referral's real payment.",
+ "Что получает моя аудитория?":"What does my audience get?",
+ "−5% на любой платный тариф при переходе по твоей ссылке. Твоя комиссия при этом считается от реально оплаченной (со скидкой) суммы.":"−5% on any paid plan via your link. Your commission is then calculated on the amount actually paid (after the discount).",
+ "Вы обещаете, что люди заработают на торговле?":"Do you promise people will earn from trading?",
+ "Нет. ALTSR — инструмент раннего обнаружения и анализа на реальных ончейн-данных; автоторговля работает как симуляция (paper). Мы не обещаем прибыль от торговли, и цифры дохода амбассадора — это расчёты, а не гарантии.":"No. ALTSR is an early-detection and analysis tool on real on-chain data; auto-trading runs as a simulation (paper). We don't promise trading profit, and ambassador income figures are estimates, not guarantees.",
+ "На главную":"Home",
+ "Цифры дохода на этой странице — иллюстративные расчёты, а не гарантия. Индивидуальная ставка 30–50% назначается на усмотрение платформы. ALTSR — инструмент анализа раннего рынка, не инвестиционный совет; автоторговля — симуляция (paper). Выплаты могут потребовать верификации. PASS ≠ «вырастет». DYOR.":"Income figures on this page are illustrative estimates, not guarantees. The individual 30–50% rate is granted at the platform's discretion. ALTSR is an early-market analysis tool, not investment advice; auto-trading is a simulation (paper). Payouts may require verification. PASS ≠ \"will go up\". DYOR."
+};
+var RU={}; // reverse filled
+var curLang='ru';
+function setLang(l){
+  curLang=l;
+  document.documentElement.lang=l;
+  document.getElementById('lru').classList.toggle('on',l==='ru');
+  document.getElementById('len').classList.toggle('on',l==='en');
+  document.querySelectorAll('[data-i]').forEach(function(el){
+    if(el.dataset.ru===undefined) el.dataset.ru=el.innerHTML; // snapshot RU once
+    var ru=el.dataset.ru.trim();
+    if(l==='en'){ el.innerHTML = I18N[ru]!==undefined ? I18N[ru] : el.dataset.ru; }
+    else { el.innerHTML = el.dataset.ru; }
+  });
+  calc();
+}
+var plan=89;
+function setPlan(p,btn){plan=p;document.querySelectorAll('.seg button').forEach(function(b){b.classList.remove('on')});btn.classList.add('on');calc();}
+function fmt(n){return '$'+Math.round(n).toLocaleString(curLang==='en'?'en-US':'ru-RU');}
+function calc(){
+  var r=+document.getElementById('sR').value, rate=+document.getElementById('sRate').value;
+  document.getElementById('vR').textContent=r;
+  document.getElementById('vRate').textContent=rate+'%';
+  var m=r*plan*(rate/100);
+  document.getElementById('oM').textContent=fmt(m);
+  document.getElementById('oY').textContent='≈ '+fmt(m*12)+(curLang==='en'?' per year':' в год');
+  var tierTxt = rate<=30 ? (curLang==='en'?'auto rate':'авто-ставка') : (curLang==='en'?'individual rate (top partners)':'индивидуальная ставка (топ-партнёры)');
+  document.getElementById('oRate').textContent=r+' × '+fmt(plan)+' × '+rate+'% · '+tierTxt;
+}
+calc();
+</script>
+</body>
+</html>
