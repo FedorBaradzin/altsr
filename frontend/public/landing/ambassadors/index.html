@@ -489,5 +489,45 @@ function calc(){
 }
 calc();
 </script>
+<style id="altsr-anim">
+@media (prefers-reduced-motion: no-preference){
+  .areveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);transition-delay:var(--ad,0ms);will-change:opacity,transform}
+  .areveal.in{opacity:1;transform:none}
+  .card,.pfeat,.plan,.how,.stat{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+  .card:hover,.pfeat:hover,.plan:hover,.how:hover{transform:translateY(-5px)}
+  .stat:hover{transform:translateY(-3px)}
+  .btn{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary:hover{filter:brightness(1.08);box-shadow:0 12px 32px -8px rgba(139,92,246,.6)}
+  .grad{background-size:220% auto;animation:agrad 7s ease-in-out infinite}
+  @keyframes agrad{0%,100%{background-position:0% center}50%{background-position:100% center}}
+}
+@media (prefers-reduced-motion: reduce){.areveal{opacity:1!important;transform:none!important}}
+</style>
+<script id="altsr-anim-js">
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  function run(){
+    var sel='.card,.pfeat,.plan,.how,.stat,.tbl,.eyebrow,.lead,.sub,.cta-row,h1,h2';
+    var nodes=[].slice.call(document.querySelectorAll(sel)).filter(function(n){return !n.closest('nav');});
+    nodes.forEach(function(n){n.classList.add('areveal');});
+    var io=new IntersectionObserver(function(ents){
+      ents.forEach(function(e){
+        if(!e.isIntersecting)return;
+        var el=e.target;
+        var sibs=[].slice.call(el.parentNode.children).filter(function(c){return c.classList.contains('areveal');});
+        var idx=sibs.indexOf(el);
+        el.style.setProperty('--ad',(Math.max(0,idx)*70)+'ms');
+        el.classList.add('in');
+        io.unobserve(el);
+      });
+    },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+    nodes.forEach(function(n){io.observe(n);});
+    setTimeout(function(){document.querySelectorAll('.areveal:not(.in)').forEach(function(n){n.classList.add('in');});},2200);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+</script>
+
 </body>
 </html>
