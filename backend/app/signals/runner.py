@@ -326,6 +326,7 @@ async def _emit_signals(
                 sec,
                 max_buy_tax=settings.rug_max_buy_tax,
                 max_sell_tax=settings.rug_max_sell_tax,
+                min_lp_locked=settings.rug_min_lp_locked,
             )
             if reason:
                 logger.info("skip %s:%s — раг-гейт: %s", token.chain, token.address, reason)

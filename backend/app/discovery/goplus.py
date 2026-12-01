@@ -41,6 +41,9 @@ class TokenSecurity:
     buy_tax: float | None
     sell_tax: float | None
     is_open_source: bool | None
+    # Доля ликвидности, которая залочена ИЛИ сожжена (0..1). None, если нет lp_holders.
+    # Низкое значение = LP можно выдернуть → классический "мягкий" раг (слив ликвидности).
+    lp_locked_pct: float | None = None
     raw: dict = field(default_factory=dict)
 
 
@@ -58,6 +61,29 @@ def _to_float(v) -> float | None:
 
 def _is_true(v) -> bool:
     return str(v) == "1"
+
+
+_BURN_ADDRS = {
+    "0x000000000000000000000000000000000000dead",
+    "0x0000000000000000000000000000000000000000",
+}
+
+
+def _lp_locked_pct(lp_holders) -> float | None:
+    """Доля LP, которая залочена ИЛИ сожжена (0..1). None, если список пуст/нет.
+    GoPlus помечает заблокированные (и нулевой адрес) is_locked=1; жжёные адреса
+    учитываем и по адресу — на случай, если is_locked не проставлен."""
+    if not isinstance(lp_holders, list) or not lp_holders:
+        return None
+    total = 0.0
+    for h in lp_holders:
+        if not isinstance(h, dict):
+            continue
+        pct = _to_float(h.get("percent")) or 0.0
+        addr = (h.get("address") or "").strip().lower()
+        if _is_true(h.get("is_locked")) or addr in _BURN_ADDRS:
+            total += pct
+    return total
 
 
 async def fetch_token_security(
@@ -91,6 +117,7 @@ async def fetch_token_security(
                     buy_tax=_to_float(res.get("buy_tax")),
                     sell_tax=_to_float(res.get("sell_tax")),
                     is_open_source=(_is_true(osrc) if osrc not in (None, "") else None),
+                    lp_locked_pct=_lp_locked_pct(res.get("lp_holders")),
                     raw=res,
                 )
     except Exception as exc:  # noqa: BLE001
@@ -102,7 +129,11 @@ async def fetch_token_security(
 
 
 def rug_reason(
-    sec: "TokenSecurity | None", *, max_buy_tax: float, max_sell_tax: float
+    sec: "TokenSecurity | None",
+    *,
+    max_buy_tax: float,
+    max_sell_tax: float,
+    min_lp_locked: float = 0.0,
 ) -> str | None:
     """Причина блокировки токена как раг, или None если чисто / данных нет (fail-open)."""
     if sec is None:
@@ -115,4 +146,12 @@ def rug_reason(
         return f"sell_tax {sec.sell_tax * 100:.0f}%"
     if sec.buy_tax is not None and sec.buy_tax > max_buy_tax:
         return f"buy_tax {sec.buy_tax * 100:.0f}%"
+    # Незалоченная ликвидность = её можно выдернуть → "мягкий" раг. Блокируем, только
+    # когда порог включён (>0) И у нас есть данные по LP (fail-open при их отсутствии).
+    if (
+        min_lp_locked > 0.0
+        and sec.lp_locked_pct is not None
+        and sec.lp_locked_pct < min_lp_locked
+    ):
+        return f"LP залочено {sec.lp_locked_pct * 100:.0f}% < {min_lp_locked * 100:.0f}%"
     return None

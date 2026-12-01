@@ -147,6 +147,9 @@ class Settings(BaseSettings):
     rug_gate_enabled: bool = Field(default=False, alias="RUG_GATE_ENABLED")
     rug_max_sell_tax: float = Field(default=0.10, alias="RUG_MAX_SELL_TAX")
     rug_max_buy_tax: float = Field(default=0.10, alias="RUG_MAX_BUY_TAX")
+    # Мин. доля залоченной/сожжённой ликвидности (0..1). 0 = выкл. 0.5 = требуем ≥50%.
+    # Ловит "мягкие" раги: чистый контракт, но LP в одном незалоченном кошельке → слив.
+    rug_min_lp_locked: float = Field(default=0.0, alias="RUG_MIN_LP_LOCKED")
     rug_cache_ttl_seconds: float = Field(default=1800.0, alias="RUG_CACHE_TTL_SECONDS")
     rug_max_per_tick: int = Field(default=20, alias="RUG_MAX_PER_TICK")
 
