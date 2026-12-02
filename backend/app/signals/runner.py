@@ -212,6 +212,10 @@ async def _emit_signals(
     created = 0
     trades_calls = 0  # лимит платных trades-вызовов за тик (защита квоты API)
     rug_calls = 0  # лимит GoPlus-проверок за тик (кэш внутри, free API)
+    # Наблюдаемость воронки входа (INFO-сводка в конце батча).
+    evaluated = 0
+    rej_ignition = 0
+    rej_other = 0
     for token, report in rows:
         mom = moms.get(token.id)
         inp = SignalInput(
@@ -244,7 +248,12 @@ async def _emit_signals(
             sells_m5=getattr(mom, "sells_m5", None),
         ) if settings.hard_rules_enabled else None
         decision = evaluate_entry(inp, settings, hr=hr)
+        evaluated += 1
         if not decision.passed:
+            if (decision.rejected or "").startswith("ignition:"):
+                rej_ignition += 1
+            else:
+                rej_other += 1
             logger.debug("skip %s:%s — %s", token.chain, token.address, decision.rejected)
             continue
 
@@ -372,6 +381,12 @@ async def _emit_signals(
                      "confidence": decision.confidence}, ensure_ascii=False))
             except Exception as exc:  # noqa: BLE001
                 logger.warning("publish signal не удался: %s", exc)
+    if evaluated:
+        logger.info(
+            "воронка входа: оценено %d, прошло evaluate_entry %d, ignition-отказ %d, "
+            "прочие отказы %d, сигналов создано %d",
+            evaluated, evaluated - rej_ignition - rej_other, rej_ignition, rej_other, created,
+        )
     return created
 
 
