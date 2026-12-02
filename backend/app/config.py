@@ -150,6 +150,18 @@ class Settings(BaseSettings):
     # Мин. доля залоченной/сожжённой ликвидности (0..1). 0 = выкл. 0.5 = требуем ≥50%.
     # Ловит "мягкие" раги: чистый контракт, но LP в одном незалоченном кошельке → слив.
     rug_min_lp_locked: float = Field(default=0.0, alias="RUG_MIN_LP_LOCKED")
+
+    # --- Ignition-гейт: входим ТОЛЬКО в токены, которые ускоряются ПРЯМО СЕЙЧАС ---
+    # Бьёт по dead-flat (95% входов не растут): требуем свежий рост m5 + реальных
+    # покупателей за 5 мин + перевес покупок + ускорение объёма + НЕ перегрет h1.
+    # Проверяется только где есть данные; при отсутствии — по ignition_require_data.
+    ignition_enabled: bool = Field(default=False, alias="IGNITION_ENABLED")
+    ignition_min_m5: float = Field(default=2.5, alias="IGNITION_MIN_M5")  # % за 5 мин
+    ignition_min_buys_m5: int = Field(default=5, alias="IGNITION_MIN_BUYS_M5")
+    ignition_min_buy_fraction: float = Field(default=0.58, alias="IGNITION_MIN_BUY_FRACTION")
+    ignition_vol_mult: float = Field(default=1.3, alias="IGNITION_VOL_MULT")  # vol_h1 vs vol_h6/6
+    ignition_max_h1: float = Field(default=150.0, alias="IGNITION_MAX_H1")  # % — анти-перегрев
+    ignition_require_data: bool = Field(default=False, alias="IGNITION_REQUIRE_DATA")
     rug_cache_ttl_seconds: float = Field(default=1800.0, alias="RUG_CACHE_TTL_SECONDS")
     rug_max_per_tick: int = Field(default=20, alias="RUG_MAX_PER_TICK")
 

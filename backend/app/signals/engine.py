@@ -154,6 +154,42 @@ def evaluate_entry(
                 f"моментум m5 {inp.price_change_m5:+.1f}%, h1 {inp.price_change_h1:+.1f}%"
             )
 
+    # 6a. Ignition — входим ТОЛЬКО в токены, которые ускоряются ПРЯМО СЕЙЧАС.
+    # Анти dead-flat: свежий рост m5 + реальные покупатели за 5 мин + перевес
+    # покупок + ускорение объёма (vol_h1 vs 6ч-база) + НЕ перегрет h1.
+    if s.ignition_enabled:
+        m5 = inp.price_change_m5
+        buys, sells = inp.buys_m5, inp.sells_m5
+        have = m5 is not None and buys is not None and sells is not None
+        if not have:
+            if s.ignition_require_data:
+                return SignalDecision(False, rejected="ignition: нет данных")
+        else:
+            tx = buys + sells
+            if m5 < s.ignition_min_m5:
+                return SignalDecision(
+                    False, rejected=f"ignition: m5 {m5:+.1f}% < {s.ignition_min_m5:+.1f}%")
+            if buys < s.ignition_min_buys_m5:
+                return SignalDecision(
+                    False, rejected=f"ignition: покупок m5 {buys} < {s.ignition_min_buys_m5}")
+            frac = buys / max(1, tx)
+            if frac < s.ignition_min_buy_fraction:
+                return SignalDecision(
+                    False,
+                    rejected=f"ignition: доля покупок {frac:.0%} < {s.ignition_min_buy_fraction:.0%}")
+            if inp.price_change_h1 is not None and inp.price_change_h1 > s.ignition_max_h1:
+                return SignalDecision(
+                    False,
+                    rejected=f"ignition: перегрет h1 {inp.price_change_h1:+.0f}% > {s.ignition_max_h1:+.0f}%")
+            if inp.vol_h1 is not None and inp.vol_h6 is not None and inp.vol_h6 > 0:
+                base = inp.vol_h6 / 6.0
+                if base > 0 and inp.vol_h1 < s.ignition_vol_mult * base:
+                    return SignalDecision(
+                        False,
+                        rejected=f"ignition: объём не ускоряется (h1 ${inp.vol_h1:,.0f} < "
+                                 f"{s.ignition_vol_mult:.1f}×база)")
+            reasons.append(f"ignition m5 {m5:+.1f}%, покупки {buys}/{tx}, объём↑")
+
     # 6b. Всплеск объёма — необязательные ворота (по умолчанию ВЫКЛ).
     # Требуем аномального скачка объёма только когда базу есть из чего построить;
     # при отсутствии данных вход не отсекаем (ранний токен может не иметь истории).
