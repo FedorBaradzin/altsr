@@ -13,7 +13,7 @@ from ..config import Settings, get_settings
 from ..db import get_sessionmaker
 from ..discovery.base import HttpClient
 from ..discovery.geckoterminal import chain_to_network, fetch_pool_trades, fetch_token_top_pool
-from ..discovery.goplus import fetch_token_security, rug_reason
+from ..discovery.goplus import fetch_token_security, is_evm_chain, rug_reason
 from ..models import SafetyReport, Signal, Token
 from ..notify.alerts import format_blocked_scam_alert
 from ..notify.format import format_buy_alert
@@ -337,6 +337,15 @@ async def _emit_signals(
                 max_sell_tax=settings.rug_max_sell_tax,
                 min_lp_locked=settings.rug_min_lp_locked,
             )
+            # Fail-closed: EVM-токен без подтверждённых данных LP (частый случай у
+            # свежих токенов — GoPlus отдаёт с задержкой) = раг-риск. Именно так
+            # −100% раги проскакивали через fail-open. Solana (не EVM) не трогаем.
+            if (
+                reason is None and settings.rug_require_lp_data
+                and is_evm_chain(token.chain)
+                and (sec is None or sec.lp_locked_pct is None)
+            ):
+                reason = "нет подтверждённых данных LP (EVM)"
             if reason:
                 logger.info("skip %s:%s — раг-гейт: %s", token.chain, token.address, reason)
                 continue

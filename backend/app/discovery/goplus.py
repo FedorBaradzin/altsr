@@ -34,6 +34,11 @@ CHAIN_TO_GOPLUS_ID = {
 }
 
 
+def is_evm_chain(chain: str | None) -> bool:
+    """Поддерживается ли сеть GoPlus token_security (EVM). Solana и прочие → False."""
+    return (chain or "").strip().lower() in CHAIN_TO_GOPLUS_ID
+
+
 @dataclass
 class TokenSecurity:
     is_honeypot: bool
