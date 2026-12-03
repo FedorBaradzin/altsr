@@ -17,12 +17,12 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..config import Settings
-from ..models import PaperAccount, PaperPosition, Signal, Token
+from ..models import PaperAccount, PaperPosition, SafetyReport, Signal, Token
 from ..risk.engine import evaluate as risk_evaluate
 from ..risk.policy import RiskPolicy
 from ..risk.types import PortfolioState, TradeIntent
 from ..risk.types import Position as RiskPosition
-from .exits import ExitConfig, PositionState, evaluate_exit
+from .exits import ExitConfig, PositionState, evaluate_exit, parse_ladder
 from .reviewer import is_blacklisted
 
 logger = logging.getLogger("altsr.paper.executor")
@@ -102,6 +102,10 @@ def config_from_settings(s: Settings) -> ExitConfig:
         stall_minutes=s.paper_stall_minutes,
         max_hold_minutes=s.paper_max_hold_minutes,
         liq_drop_pct=s.paper_liq_drop_pct,
+        # Лестница TP — OPT-IN. getattr: пока orchestrator не добавит настройки в
+        # config.py, безопасные дефолты сохраняют прежнее одноуровневое поведение.
+        ladder_enabled=bool(getattr(s, "paper_exit_ladder_enabled", False)),
+        ladder=parse_ladder(getattr(s, "paper_exit_ladder", "") or ""),
     )
 
 
@@ -146,6 +150,31 @@ def _minutes(a: datetime, b: datetime) -> float:
     return max(0.0, (a - b).total_seconds() / 60.0)
 
 
+def _position_size_for(s: Settings, token, now: datetime) -> tuple[float, str]:
+    """Размер позиции по тиру (сплит двух лейнов). Выкл → плоский размер.
+    core — зрелый+ликвидный токен (полный размер, стабильность);
+    moonshot — свежий микрокап (малый размер, ограниченный урон от рага)."""
+    if not s.paper_split_enabled:
+        return s.paper_position_size_usd, "flat"
+    liq = token.liquidity_usd or 0.0
+    age_min = None
+    created = getattr(token, "created_at", None)
+    if created is not None:
+        try:
+            ref = now
+            if created.tzinfo is None and now.tzinfo is not None:
+                ref = now.replace(tzinfo=None)
+            age_min = (ref - created).total_seconds() / 60.0
+        except Exception:  # noqa: BLE001
+            age_min = None
+    is_core = (
+        liq >= s.paper_core_min_liquidity_usd
+        and age_min is not None
+        and age_min >= s.paper_core_min_age_minutes
+    )
+    return (s.paper_core_size_usd, "core") if is_core else (s.paper_moonshot_size_usd, "moonshot")
+
+
 async def open_from_signals(
     session: AsyncSession, s: Settings, get_price: PriceFn, now: datetime,
     killswitch=None, *, redis=None,
@@ -167,22 +196,42 @@ async def open_from_signals(
     opened = 0
     # Сигналы без бумажной позиции.
     stmt = (
-        select(Signal, Token.symbol)
+        select(Signal, Token, SafetyReport.verdict)
         .join(Token, Token.id == Signal.token_id)
+        .outerjoin(SafetyReport, SafetyReport.token_id == Signal.token_id)
         .outerjoin(PaperPosition, PaperPosition.token_id == Signal.token_id)
         .where(PaperPosition.id.is_(None))
         .order_by(Signal.created_at.desc())
     )
     rows = (await session.execute(stmt)).all()
-    for sig, symbol in rows:
+    for sig, token, verdict in rows:
+        symbol = token.symbol
         if await _count_open(session) >= s.paper_max_positions:
             break
-        if acc.cash < s.paper_position_size_usd:
-            logger.info("Недостаточно бумажного кэша для новой позиции")
-            break
+        # Размер позиции по тиру (сплит core/moonshot).
+        size_usd, tier = _position_size_for(s, token, now)
+        if acc.cash < size_usd:
+            # Не хватает на этот тир — пробуем следующий сигнал (мб. moonshot дешевле).
+            continue
         # Входим только в сигналы с достаточной уверенностью — меньше, но
         # качественнее сделок (снижает просадку и повышает win-rate).
         if (sig.confidence or 0.0) < s.signal_min_confidence:
+            continue
+
+        # Пер-chain отсечка для бумажного входа (напр. убыточная сеть base).
+        if sig.chain and sig.chain.lower() in s.paper_deny_chain_list:
+            logger.info("Пропуск входа %s:%s — сеть в deny-списке", sig.chain, sig.address)
+            continue
+
+        # Анти-скам гейт входа: не входим в доказанный скам (BLOCK) и, по умолчанию,
+        # в неподтверждённые (REVIEW). Токены без отчёта (None) и PASS — проходят.
+        if verdict == "BLOCK" and s.paper_skip_block_safety:
+            logger.info("Пропуск входа %s:%s — вердикт безопасности BLOCK",
+                        sig.chain, sig.address)
+            continue
+        if verdict == "REVIEW" and s.paper_skip_review_safety:
+            logger.info("Пропуск входа %s:%s — вердикт безопасности REVIEW",
+                        sig.chain, sig.address)
             continue
 
         # Reviewer-гейт (T6): не входим в токен, пока он в карантине после убытка.
@@ -198,9 +247,9 @@ async def open_from_signals(
             token_key=f"{sig.chain}:{sig.address}",
             chain=sig.chain,
             token_address=sig.address,
-            notional_usd=s.paper_position_size_usd,
+            notional_usd=size_usd,
             recipient="paper",
-            safety_verdict="PASS",
+            safety_verdict=verdict or "PASS",
             strategy="paper",
             is_exit=False,
         )
@@ -216,14 +265,16 @@ async def open_from_signals(
         price = await get_price(sig.chain, sig.address)
         if price is None or price <= 0:
             continue
-        acc.cash -= s.paper_position_size_usd
+        acc.cash -= size_usd
         pos = PaperPosition(
             token_id=sig.token_id, chain=sig.chain, address=sig.address, symbol=symbol,
-            status="open", size_usd=s.paper_position_size_usd, entry_price=price,
+            status="open", size_usd=size_usd, entry_price=price,
             peak_price=price, last_price=price, remaining_fraction=1.0, tp_taken=False,
             realized_pnl_usd=0.0, opened_at=now, last_high_at=now,
         )
         session.add(pos)
+        if s.paper_split_enabled:
+            logger.info("Открыт %s-вход %s:%s на $%.0f", tier, sig.chain, sig.address, size_usd)
         await session.flush()
         opened += 1
         logger.info("Открыта paper-позиция %s:%s @ %.8f", sig.chain, sig.address, price)
@@ -270,6 +321,7 @@ async def process_positions(
             minutes_since_open=_minutes(now, pos.opened_at),
             minutes_since_high=_minutes(now, pos.last_high_at),
             tp_taken=pos.tp_taken,
+            tiers_hit=int(getattr(pos, "tp_tiers_hit", 0) or 0),
             kill_switch=bool(ctx and ctx.kill_switch),
             session_stopped=bool(ctx and ctx.session_stopped),
             safety_regression=(ctx.safety_regression if ctx else None),
@@ -284,7 +336,20 @@ async def process_positions(
         if action.kind == "partial":
             acc.cash += _sell(pos, action.fraction, price, s.paper_cost_pct)
             pos.tp_taken = True
+            # Отмечаем сработавшие уровни лестницы, чтобы каждый фиксировался раз.
+            if action.tiers_mask:
+                pos.tp_tiers_hit = int(getattr(pos, "tp_tiers_hit", 0) or 0) | action.tiers_mask
             logger.info("Частичный выход %s: %s", pos.address, action.reason)
+            # Лестница без moon-bag распродала весь размер → закрываем позицию.
+            if pos.remaining_fraction <= 1e-9:
+                pos.status = "closed"
+                pos.closed_at = now
+                pos.exit_reason = action.reason
+                pos.pnl_pct = round(pos.realized_pnl_usd / pos.size_usd * 100, 2)
+                acc.realized_pnl += pos.realized_pnl_usd
+                closed += 1
+                logger.info("Закрыта позиция %s: %s pnl=%.2f (лестница распродана)",
+                            pos.address, action.reason, pos.realized_pnl_usd)
             continue
 
         # close — продаём остаток
