@@ -280,6 +280,16 @@ class Settings(BaseSettings):
     paper_position_size_usd: float = Field(default=300.0, alias="PAPER_POSITION_SIZE_USD")
     paper_max_positions: int = Field(default=10, alias="PAPER_MAX_POSITIONS")
     paper_daily_loss_limit_usd: float = Field(default=500.0, alias="PAPER_DAILY_LOSS_LIMIT_USD")
+
+    # --- СПЛИТ: два лейна в одном движке через размер позиции по тиру токена ---
+    # Core (зрелый+ликвидный) = полный размер → стабильность; moonshot (свежий микрокап)
+    # = малый размер → раг бьёт в разы меньше, но 100x всё равно окупает. Выкл → плоский
+    # размер paper_position_size_usd (прежнее поведение).
+    paper_split_enabled: bool = Field(default=False, alias="PAPER_SPLIT_ENABLED")
+    paper_core_min_age_minutes: float = Field(default=60.0, alias="PAPER_CORE_MIN_AGE_MINUTES")
+    paper_core_min_liquidity_usd: float = Field(default=30000.0, alias="PAPER_CORE_MIN_LIQUIDITY_USD")
+    paper_core_size_usd: float = Field(default=300.0, alias="PAPER_CORE_SIZE_USD")
+    paper_moonshot_size_usd: float = Field(default=75.0, alias="PAPER_MOONSHOT_SIZE_USD")
     paper_hard_stop_pct: float = Field(default=0.15, alias="PAPER_HARD_STOP_PCT")
     paper_arm_after_profit_pct: float = Field(default=0.12, alias="PAPER_ARM_AFTER_PROFIT_PCT")
     paper_trailing_stop_pct: float = Field(default=0.06, alias="PAPER_TRAILING_STOP_PCT")

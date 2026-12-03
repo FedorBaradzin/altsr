@@ -150,6 +150,31 @@ def _minutes(a: datetime, b: datetime) -> float:
     return max(0.0, (a - b).total_seconds() / 60.0)
 
 
+def _position_size_for(s: Settings, token, now: datetime) -> tuple[float, str]:
+    """Размер позиции по тиру (сплит двух лейнов). Выкл → плоский размер.
+    core — зрелый+ликвидный токен (полный размер, стабильность);
+    moonshot — свежий микрокап (малый размер, ограниченный урон от рага)."""
+    if not s.paper_split_enabled:
+        return s.paper_position_size_usd, "flat"
+    liq = token.liquidity_usd or 0.0
+    age_min = None
+    created = getattr(token, "created_at", None)
+    if created is not None:
+        try:
+            ref = now
+            if created.tzinfo is None and now.tzinfo is not None:
+                ref = now.replace(tzinfo=None)
+            age_min = (ref - created).total_seconds() / 60.0
+        except Exception:  # noqa: BLE001
+            age_min = None
+    is_core = (
+        liq >= s.paper_core_min_liquidity_usd
+        and age_min is not None
+        and age_min >= s.paper_core_min_age_minutes
+    )
+    return (s.paper_core_size_usd, "core") if is_core else (s.paper_moonshot_size_usd, "moonshot")
+
+
 async def open_from_signals(
     session: AsyncSession, s: Settings, get_price: PriceFn, now: datetime,
     killswitch=None, *, redis=None,
@@ -171,7 +196,7 @@ async def open_from_signals(
     opened = 0
     # Сигналы без бумажной позиции.
     stmt = (
-        select(Signal, Token.symbol, SafetyReport.verdict)
+        select(Signal, Token, SafetyReport.verdict)
         .join(Token, Token.id == Signal.token_id)
         .outerjoin(SafetyReport, SafetyReport.token_id == Signal.token_id)
         .outerjoin(PaperPosition, PaperPosition.token_id == Signal.token_id)
@@ -179,12 +204,15 @@ async def open_from_signals(
         .order_by(Signal.created_at.desc())
     )
     rows = (await session.execute(stmt)).all()
-    for sig, symbol, verdict in rows:
+    for sig, token, verdict in rows:
+        symbol = token.symbol
         if await _count_open(session) >= s.paper_max_positions:
             break
-        if acc.cash < s.paper_position_size_usd:
-            logger.info("Недостаточно бумажного кэша для новой позиции")
-            break
+        # Размер позиции по тиру (сплит core/moonshot).
+        size_usd, tier = _position_size_for(s, token, now)
+        if acc.cash < size_usd:
+            # Не хватает на этот тир — пробуем следующий сигнал (мб. moonshot дешевле).
+            continue
         # Входим только в сигналы с достаточной уверенностью — меньше, но
         # качественнее сделок (снижает просадку и повышает win-rate).
         if (sig.confidence or 0.0) < s.signal_min_confidence:
@@ -219,7 +247,7 @@ async def open_from_signals(
             token_key=f"{sig.chain}:{sig.address}",
             chain=sig.chain,
             token_address=sig.address,
-            notional_usd=s.paper_position_size_usd,
+            notional_usd=size_usd,
             recipient="paper",
             safety_verdict=verdict or "PASS",
             strategy="paper",
@@ -237,14 +265,16 @@ async def open_from_signals(
         price = await get_price(sig.chain, sig.address)
         if price is None or price <= 0:
             continue
-        acc.cash -= s.paper_position_size_usd
+        acc.cash -= size_usd
         pos = PaperPosition(
             token_id=sig.token_id, chain=sig.chain, address=sig.address, symbol=symbol,
-            status="open", size_usd=s.paper_position_size_usd, entry_price=price,
+            status="open", size_usd=size_usd, entry_price=price,
             peak_price=price, last_price=price, remaining_fraction=1.0, tp_taken=False,
             realized_pnl_usd=0.0, opened_at=now, last_high_at=now,
         )
         session.add(pos)
+        if s.paper_split_enabled:
+            logger.info("Открыт %s-вход %s:%s на $%.0f", tier, sig.chain, sig.address, size_usd)
         await session.flush()
         opened += 1
         logger.info("Открыта paper-позиция %s:%s @ %.8f", sig.chain, sig.address, price)
