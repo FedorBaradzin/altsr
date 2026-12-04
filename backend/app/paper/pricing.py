@@ -32,6 +32,12 @@ _CHAIN_TO_GECKO_NETWORK = {
 # из микроликвидных пулов давали фейковые x100+ «выигрыши» в бумажном P&L).
 _LAST_GOOD: dict[PriceKey, tuple[float, float]] = {}
 
+# Кэш одиночной цены: (chain,addr) -> (price, ts). paper дёргает DexScreener по
+# каждой открытой позиции каждый тик — без кэша это (вместе с signals-моментумом)
+# выжирает rate-limit и ловит 429. TTL ~45с достаточно свеж для бумажных выходов.
+_PRICE1_CACHE: dict[PriceKey, tuple[float, float]] = {}
+_PRICE1_TTL = 45.0
+
 
 def _best_price_from_pairs(payload: Any, min_liq: float) -> float | None:
     """Лучшая цена из пар DexScreener.
@@ -104,13 +110,21 @@ async def fetch_price_usd(
     """Текущая цена токена в USD — по ликвидной паре DexScreener, фолбэк GeckoTerminal.
 
     Guard применяется вызывающим (runner) через apply_sanity_guard, чтобы функция
-    добычи цены оставалась чистой и тестируемой.
+    добычи цены оставалась чистой и тестируемой. Кэш (TTL) снижает нагрузку на
+    DexScreener — тот же токен держится в позициях много тиков подряд.
     """
+    key = ((chain or "").lower(), (address or "").lower())
+    now = time.time()
+    hit = _PRICE1_CACHE.get(key)
+    if hit is not None and now - hit[1] < _PRICE1_TTL:
+        return hit[0]
     url = f"{base_url}/latest/dex/tokens/{address}"
     payload = await http.get_json(url)
     price = _best_price_from_pairs(payload, min_liq)
     if price is None and gecko_base_url:
         price = await _gecko_price(http, gecko_base_url, chain, address)
+    if price is not None:
+        _PRICE1_CACHE[key] = (price, now)
     return price
 
 

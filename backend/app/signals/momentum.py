@@ -10,11 +10,20 @@ priceChange m5/h1/h6/h24, volume m5/h1/h6/h24, txns.*.buys/sells, liquidity.
 from __future__ import annotations
 
 import logging
+import time
 from dataclasses import dataclass
 
 from ..discovery.base import HttpClient
 
 logger = logging.getLogger("altsr.signals.momentum")
+
+# Кэш моментума: (chain,addr) -> (Momentum|None, ts). DexScreener-эндпоинт один и
+# тот же дёргают и paper (цена), и signals (моментум) по каждому токену каждый тик —
+# без кэша это выжирает лимит 300/мин и ответы начинают прилетать 429. Один и тот же
+# токен держится в кандидатах/позициях много тиков подряд, поэтому кэш на ~45с режет
+# число запросов в разы. Кэшируем и None (нет данных) — чтобы не долбить впустую.
+_MOM_CACHE: dict[tuple[str, str], tuple["Momentum | None", float]] = {}
+_MOM_TTL = 45.0
 
 
 @dataclass
@@ -48,6 +57,20 @@ def _liq(p: dict) -> float:
 
 
 async def fetch_momentum(
+    http: HttpClient, base_url: str, chain: str, address: str, *, ttl: float = _MOM_TTL
+) -> Momentum | None:
+    """Моментум с кэшем (TTL). Снижает нагрузку на DexScreener (shared rate-limit)."""
+    key = (chain.lower(), address.lower())
+    now = time.time()
+    hit = _MOM_CACHE.get(key)
+    if hit is not None and now - hit[1] < ttl:
+        return hit[0]
+    result = await _fetch_momentum_uncached(http, base_url, chain, address)
+    _MOM_CACHE[key] = (result, now)
+    return result
+
+
+async def _fetch_momentum_uncached(
     http: HttpClient, base_url: str, chain: str, address: str
 ) -> Momentum | None:
     url = f"{base_url}/latest/dex/tokens/{address}"
