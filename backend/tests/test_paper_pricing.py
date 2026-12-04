@@ -81,3 +81,38 @@ def test_ratio_floor_non_negative():
     pos = _Pos("solana", "AbC", entry_price=1.0)
     r = _ratio(pos, {("solana", "abc"): 0.0})  # cur<=0 -> падаем в legacy, не минус
     assert r >= 0.0
+
+
+# --- guard от битых котировок в paper-движке (фикс фейкового +$3.1M) ---
+
+def test_sanity_guard_rejects_absurd_upward_jump():
+    pricing._LAST_GOOD.clear()
+    # первая цена принимается и якорится
+    assert pricing.apply_sanity_guard("bsc", "0xAAA", 2.0e-7) == 2.0e-7
+    # скачок x784 (как NaiWa) — отклонён, возвращается последняя здравая
+    assert pricing.apply_sanity_guard("bsc", "0xAAA", 2.0e-7 * 784) == 2.0e-7
+
+
+def test_sanity_guard_allows_downward_move_for_rug_detection():
+    pricing._LAST_GOOD.clear()
+    pricing.apply_sanity_guard("bsc", "0xAAA", 1.0e-7)
+    # падение (раг) должно проходить — иначе стоп-лосс не сработает
+    assert pricing.apply_sanity_guard("bsc", "0xAAA", 1.0e-10) == 1.0e-10
+
+
+def test_sanity_guard_passes_none():
+    pricing._LAST_GOOD.clear()
+    assert pricing.apply_sanity_guard("bsc", "0xAAA", None) is None
+
+
+def test_best_price_prefers_liquid_pool_over_microglitch():
+    payload = {"pairs": [
+        {"priceUsd": "0.00003344", "liquidity": {"usd": "5"}},        # микропул, мусор
+        {"priceUsd": "0.0000000426", "liquidity": {"usd": "40000"}},  # ликвидный, реальный
+    ]}
+    assert pricing._best_price_from_pairs(payload, 2000.0) == 4.26e-8
+
+
+def test_best_price_falls_back_when_no_liquid_pool():
+    payload = {"pairs": [{"priceUsd": "0.001", "liquidity": {"usd": "100"}}]}
+    assert pricing._best_price_from_pairs(payload, 2000.0) == 0.001
