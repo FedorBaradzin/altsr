@@ -309,6 +309,26 @@ async def process_positions(
     for pos in positions:
         price = await get_price(pos.chain, pos.address)
         if price is None or price <= 0:
+            # Цену получить нельзя ни из одного источника. Если так уже долго —
+            # ликвидность вытащили (раг): DexScreener убирает пару, Gecko/Birdeye молчат.
+            # Раньше позиция висела замороженной вечно, а при редком блике цены выходила
+            # по stall на ~entry (−1%), ПРЯЧА раг. Теперь закрываем по реальному убытку.
+            rug_after = getattr(s, "paper_rug_timeout_minutes", 90.0)
+            if _minutes(now, pos.last_high_at) >= rug_after and pos.remaining_fraction > 1e-9:
+                loss_frac = getattr(s, "paper_rug_loss_frac", 0.90)
+                rug_price = max(pos.entry_price * (1.0 - loss_frac), 0.0)
+                acc.cash += _sell(pos, pos.remaining_fraction, rug_price, s.paper_cost_pct)
+                pos.last_price = rug_price
+                pos.status = "closed"
+                pos.closed_at = now
+                pos.exit_reason = "раг: ликвидность вытащена, цены нет"
+                pos.pnl_pct = round(pos.realized_pnl_usd / pos.size_usd * 100, 2)
+                acc.realized_pnl += pos.realized_pnl_usd
+                closed += 1
+                logger.info(
+                    "Закрыта позиция %s как РАГ (нет цены %d мин): pnl=%.2f",
+                    pos.address, int(_minutes(now, pos.last_high_at)), pos.realized_pnl_usd,
+                )
             continue
         pos.last_price = price
         if price > pos.peak_price:

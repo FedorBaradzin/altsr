@@ -220,3 +220,49 @@ async def test_low_confidence_signal_is_skipped():
         opened = await open_from_signals(sess, st, _price_fn(1.0), datetime.now(timezone.utc))
         await sess.commit()
     assert opened == 0
+
+
+async def test_rug_close_when_price_unavailable_long():
+    """Нет цены дольше rug-таймаута (ликвидность вытащили) → закрытие как раг с реальным убытком,
+    а не вечная заморозка / выход по stall на ~entry."""
+    await create_all()
+    await _seed_signal(address="0xrugtoken", chain="ethereum")
+    s = get_settings()
+    now = datetime.now(timezone.utc)
+    async with get_sessionmaker()() as sess:
+        await open_from_signals(sess, s, _price_fn(1.0), now)
+        await sess.commit()
+    # Переносим last_high_at далеко в прошлое (больше rug-таймаута).
+    rug_after = getattr(s, "paper_rug_timeout_minutes", 90.0)
+    async with get_sessionmaker()() as sess:
+        pos = (await sess.execute(select(PaperPosition))).scalar_one()
+        pos.last_high_at = now - timedelta(minutes=rug_after + 5)
+        await sess.commit()
+    # Цены нет ни из одного источника.
+    async with get_sessionmaker()() as sess:
+        closed = await process_positions(sess, s, _price_fn(None), now)
+        await sess.commit()
+    assert closed == 1
+    async with get_sessionmaker()() as sess:
+        pos = (await sess.execute(select(PaperPosition))).scalar_one()
+        assert pos.status == "closed"
+        assert "раг" in (pos.exit_reason or "")
+        assert pos.pnl_pct <= -80.0  # реальный раг-убыток, не -1%
+
+
+async def test_no_rug_close_when_price_unavailable_briefly():
+    """Краткая недоступность цены (меньше таймаута) НЕ закрывает позицию как раг (не ложный раг)."""
+    await create_all()
+    await _seed_signal(address="0xfresh", chain="ethereum")
+    s = get_settings()
+    now = datetime.now(timezone.utc)
+    async with get_sessionmaker()() as sess:
+        await open_from_signals(sess, s, _price_fn(1.0), now)
+        await sess.commit()
+    async with get_sessionmaker()() as sess:
+        closed = await process_positions(sess, s, _price_fn(None), now)
+        await sess.commit()
+    assert closed == 0
+    async with get_sessionmaker()() as sess:
+        pos = (await sess.execute(select(PaperPosition))).scalar_one()
+        assert pos.status == "open"  # ещё рано объявлять раг

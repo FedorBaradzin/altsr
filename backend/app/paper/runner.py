@@ -10,14 +10,28 @@ from ..db import get_sessionmaker
 from ..discovery.base import HttpClient
 from ..risk import killswitch_store
 from .executor import open_from_signals, process_positions
-from .pricing import fetch_price_usd
+from .pricing import apply_sanity_guard, fetch_price_usd
 
 logger = logging.getLogger("altsr.paper.runner")
 
 
 def _make_price_fn(http: HttpClient, settings: Settings):
-    async def get_price(_chain: str, address: str) -> float | None:
-        return await fetch_price_usd(http, settings.dexscreener_base_url, address)
+    min_liq = getattr(settings, "price_min_liquidity_usd", 2000.0)
+    gecko_url = getattr(settings, "gecko_base_url", None)
+    max_up = getattr(settings, "price_max_jump_ratio", 6.0)
+    window_s = getattr(settings, "price_sanity_window_s", 1200.0)
+    be_url = getattr(settings, "birdeye_base_url", None)
+    be_key = getattr(settings, "birdeye_api_key", None)
+
+    async def get_price(chain: str, address: str) -> float | None:
+        raw = await fetch_price_usd(
+            http, settings.dexscreener_base_url, address,
+            chain=chain, min_liq=min_liq, gecko_base_url=gecko_url,
+            birdeye_base_url=be_url, birdeye_key=be_key,
+        )
+        return apply_sanity_guard(
+            chain, address, raw, max_up_ratio=max_up, window_s=window_s,
+        )
     return get_price
 
 

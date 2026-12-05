@@ -125,7 +125,9 @@ async def run_batch(
                     for token, _rep in rows:
                         try:
                             m = await fetch_momentum(
-                                http, settings.dexscreener_base_url, token.chain, token.address
+                                http, settings.dexscreener_base_url, token.chain, token.address,
+                                birdeye_base_url=settings.birdeye_base_url,
+                                birdeye_key=settings.birdeye_api_key,
                             )
                             if m is not None:
                                 moms[token.id] = m
