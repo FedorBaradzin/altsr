@@ -226,6 +226,7 @@ async def _emit_signals(
     evaluated = 0
     rej_ignition = 0
     rej_other = 0
+    rej_reasons: dict[str, int] = {}  # категория причины отказа -> счётчик (для INFO-сводки)
     for token, report in rows:
         mom = moms.get(token.id)
         inp = SignalInput(
@@ -260,10 +261,21 @@ async def _emit_signals(
         decision = evaluate_entry(inp, settings, hr=hr)
         evaluated += 1
         if not decision.passed:
-            if (decision.rejected or "").startswith("ignition:"):
+            reason = decision.rejected or "прочее"
+            if reason.startswith("ignition:"):
                 rej_ignition += 1
             else:
                 rej_other += 1
+            # Категория причины без чисел (для сводки): слова до первого числа.
+            cat_words: list[str] = []
+            for w in reason.replace(":", " ").split():
+                if any(c.isdigit() for c in w):
+                    break
+                cat_words.append(w)
+                if len(cat_words) >= 3:
+                    break
+            cat = " ".join(cat_words) or "прочее"
+            rej_reasons[cat] = rej_reasons.get(cat, 0) + 1
             logger.debug("skip %s:%s — %s", token.chain, token.address, decision.rejected)
             continue
 
@@ -401,10 +413,13 @@ async def _emit_signals(
             except Exception as exc:  # noqa: BLE001
                 logger.warning("publish signal не удался: %s", exc)
     if evaluated:
+        top = sorted(rej_reasons.items(), key=lambda kv: -kv[1])[:5]
+        top_str = ", ".join(f"{k}×{v}" for k, v in top) or "—"
         logger.info(
             "воронка входа: оценено %d, прошло evaluate_entry %d, ignition-отказ %d, "
-            "прочие отказы %d, сигналов создано %d",
+            "прочие отказы %d, сигналов создано %d | топ-отказы: %s",
             evaluated, evaluated - rej_ignition - rej_other, rej_ignition, rej_other, created,
+            top_str,
         )
     return created
 
