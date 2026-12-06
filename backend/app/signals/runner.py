@@ -64,6 +64,14 @@ async def _candidates(session: AsyncSession, s: Settings) -> list[tuple[Token, S
     if s.signal_max_age_minutes > 0:
         cutoff = now - timedelta(minutes=s.signal_max_age_minutes)
         stmt = stmt.where(or_(Token.created_at.is_(None), Token.created_at >= cutoff))
+    # ПРЕД-ФИЛЬТР по МИН-возрасту (стратегия «зрелой вселенной»): раньше гейт мин-возраста
+    # стоял только в evaluate_entry, поэтому молодые токены (которые заведомо отвалятся)
+    # занимали слоты батча, а зрелые до оценки не доходили → фид пустой. Требуем известный
+    # возраст ≥ порога: токен пережил раг-окно. (Фильтр только когда порог «зрелый» >60 мин,
+    # чтобы не ломать режим свежих пулов при малом пороге.)
+    if s.signal_min_age_minutes and s.signal_min_age_minutes > 60:
+        min_cutoff = now - timedelta(minutes=s.signal_min_age_minutes)
+        stmt = stmt.where(Token.created_at.is_not(None), Token.created_at <= min_cutoff)
     if s.signal_max_risk is not None:
         stmt = stmt.where(
             or_(SafetyReport.risk_score.is_(None), SafetyReport.risk_score <= s.signal_max_risk)
@@ -79,9 +87,9 @@ async def _candidates(session: AsyncSession, s: Settings) -> list[tuple[Token, S
             (src.like("%trending%"), 0),
             else_=1,
         )
-        stmt = stmt.order_by(priority, Token.discovered_at.desc())
+        stmt = stmt.order_by(priority, Token.last_seen_at.desc())
     else:
-        stmt = stmt.order_by(Token.discovered_at.desc())
+        stmt = stmt.order_by(Token.last_seen_at.desc())
     stmt = stmt.limit(s.signal_batch_size)
     if s.signal_require_pass:
         stmt = stmt.where(SafetyReport.verdict == "PASS")
