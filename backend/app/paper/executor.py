@@ -11,7 +11,7 @@ from __future__ import annotations
 import logging
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -203,6 +203,10 @@ async def open_from_signals(
         .where(PaperPosition.id.is_(None))
         .order_by(Signal.created_at.desc())
     )
+    # Гейт свежести: входим только в недавние сигналы, а не в устаревший бэклог.
+    max_age = getattr(s, "paper_signal_max_age_minutes", 0.0) or 0.0
+    if max_age > 0:
+        stmt = stmt.where(Signal.created_at >= now - timedelta(minutes=max_age))
     rows = (await session.execute(stmt)).all()
     for sig, token, verdict in rows:
         symbol = token.symbol

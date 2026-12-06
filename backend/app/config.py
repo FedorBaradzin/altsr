@@ -280,6 +280,9 @@ class Settings(BaseSettings):
     paper_position_size_usd: float = Field(default=300.0, alias="PAPER_POSITION_SIZE_USD")
     paper_max_positions: int = Field(default=10, alias="PAPER_MAX_POSITIONS")
     paper_daily_loss_limit_usd: float = Field(default=500.0, alias="PAPER_DAILY_LOSS_LIMIT_USD")
+    # Входим ТОЛЬКО в свежие сигналы: не дренируем устаревший бэклог (старые base/bsc
+    # микрокапы без позиции крутились каждый цикл). 0 = выкл (прежнее поведение).
+    paper_signal_max_age_minutes: float = Field(default=0.0, alias="PAPER_SIGNAL_MAX_AGE_MINUTES")
 
     # --- СПЛИТ: два лейна в одном движке через размер позиции по тиру токена ---
     # Core (зрелый+ликвидный) = полный размер → стабильность; moonshot (свежий микрокап)
