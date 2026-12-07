@@ -59,7 +59,7 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-s
 
 .hero{padding:118px 0 48px;overflow:hidden;position:relative}
 .hero-grid{display:grid;grid-template-columns:1fr 1.14fr;gap:24px;align-items:center;min-height:78vh}
-@media(max-width:1000px){.hero-grid{grid-template-columns:1fr;min-height:auto}.hero-visual{order:-1;height:420px}}
+@media(max-width:1000px){.hero-grid{grid-template-columns:1fr;min-height:auto}.hero-visual{order:-1;height:380px;pointer-events:none;touch-action:pan-y}.neural,#galaxy{pointer-events:none!important;touch-action:pan-y}}
 .hero-kicker{display:flex;gap:16px;font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:22px}
 .hero-kicker span{display:flex;align-items:center;gap:8px}.hero-kicker span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--cyan)}
 .hero h1{font-family:'Manrope';font-size:clamp(40px,5.6vw,76px);font-weight:700;line-height:.96;letter-spacing:-.02em;text-transform:uppercase}
@@ -270,6 +270,41 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-s
 .sup-tg{background:linear-gradient(135deg,#22D3EE,#8B5CF6);color:#06101a;font-weight:700;border-color:transparent}
 .sup-tg:hover{box-shadow:0 14px 36px -14px #22d3eecc}
 @media(max-width:700px){#support .sup-txt{display:none}.sup-pill{padding:11px}}
+
+/* ===== mobile adaptation ===== */
+@media(max-width:760px){
+  .metrics{margin-left:0;gap:14px 22px;width:100%}
+  .strip-in{gap:10px 12px}
+  .strip-desc{max-width:none}
+}
+@media(max-width:600px){
+  .wrap{padding:0 16px}
+  .nav-in{padding:12px 16px;gap:12px}
+  .nav-actions{gap:8px}
+  .nav-actions .btn-ghost{display:none}
+  .btn-primary{padding:9px 14px;font-size:13px}
+  .logo{font-size:18px}
+  .hero{padding:92px 0 30px}
+  .hero-visual{height:300px}
+  .hero-sub{font-size:15.5px;margin:18px 0 24px}
+  .hero-cta .btn-lg{padding:13px 18px;font-size:14px}
+  .hero-trust{gap:14px}
+  .sec{padding:44px 0}
+  .final{padding:60px 0 44px}
+  .card{padding:14px}
+  /* radar table: drop secondary columns so it fits the viewport; scroll as a safety net */
+  .obsgrid>.card:first-child{overflow-x:auto}
+  .rtable th:nth-child(6),.rtable td:nth-child(6),
+  .rtable th:nth-child(7),.rtable td:nth-child(7),
+  .rtable th:nth-child(8),.rtable td:nth-child(8){display:none}
+  .rtable td{padding:10px 7px;font-size:12.5px}
+  .rtable th{padding:0 7px 10px}
+  .lockrow{flex-wrap:wrap}
+  .lockrow .btn{margin-left:0;width:100%}
+  .metric .mv{font-size:18px}
+  .foot-in{gap:14px}
+  .foot .fl{margin-left:0;gap:16px}
+}
 </style>
 </head>
 <body>
