@@ -17,13 +17,22 @@ type Plan = { id: string; name: string; price: number; highlight?: boolean; feat
 const PLANS: Plan[] = [
   { id: "free", name: "Free", price: 0, features: {
     ru: ["Лента с задержкой", "Базовый вердикт", "3 сигнала/день", "Демо бумажной торговли"],
-    en: ["Delayed feed", "Basic verdict", "3 signals/day", "Paper-trading demo"] } },
+    en: ["Delayed feed", "Basic verdict", "3 signals/day", "Paper-trading demo"],
+    es: ["Feed con retraso", "Veredicto básico", "3 señales/día", "Demo de trading en papel"],
+    ar: ["موجز مؤجل", "حكم أساسي", "3 إشارات/يوم", "تجربة تداول ورقي"],
+    hi: ["विलंबित फ़ीड", "बुनियादी फैसला", "3 सिग्नल/दिन", "पेपर-ट्रेडिंग डेमो"] } },
   { id: "pro", name: "Pro", price: 49, highlight: true, features: {
     ru: ["Real-time лента", "Полная риск-карточка", "Сигналы без лимита", "Telegram-алерты", "Бумажный портфель", "История и фильтры"],
-    en: ["Real-time feed", "Full risk card", "Unlimited signals", "Telegram alerts", "Paper portfolio", "History & filters"] } },
+    en: ["Real-time feed", "Full risk card", "Unlimited signals", "Telegram alerts", "Paper portfolio", "History & filters"],
+    es: ["Feed en tiempo real", "Tarjeta de riesgo completa", "Señales ilimitadas", "Alertas de Telegram", "Portafolio en papel", "Historial y filtros"],
+    ar: ["موجز لحظي", "بطاقة مخاطر كاملة", "إشارات غير محدودة", "تنبيهات تيليجرام", "محفظة ورقية", "السجل والفلاتر"],
+    hi: ["रियल-टाइम फ़ीड", "पूर्ण जोखिम कार्ड", "असीमित सिग्नल", "टेलीग्राम अलर्ट", "पेपर पोर्टफोलियो", "इतिहास और फ़िल्टर"] } },
   { id: "autonomous", name: "Autonomous", price: 89, features: {
     ru: ["Всё из Pro", "Подвязка Telegram (бот + уведомления)", "Автоторговля (Delegation / Vault)", "Онлайн-поддержка 24/7", "Прямая связь в Telegram", "Расширенный риск-контроль"],
-    en: ["Everything in Pro", "Telegram integration (bot + alerts)", "Autotrading (Delegation / Vault)", "24/7 online support", "Direct Telegram support", "Advanced risk controls"] } },
+    en: ["Everything in Pro", "Telegram integration (bot + alerts)", "Autotrading (Delegation / Vault)", "24/7 online support", "Direct Telegram support", "Advanced risk controls"],
+    es: ["Todo lo de Pro", "Integración con Telegram (bot + alertas)", "Autotrading (Delegación / Vault)", "Soporte en línea 24/7", "Soporte directo en Telegram", "Controles de riesgo avanzados"],
+    ar: ["كل ما في Pro", "تكامل تيليجرام (بوت + تنبيهات)", "تداول آلي (تفويض / Vault)", "دعم عبر الإنترنت 24/7", "دعم مباشر عبر تيليجرام", "ضوابط مخاطر متقدمة"],
+    hi: ["Pro का सब कुछ", "टेलीग्राम एकीकरण (बॉट + अलर्ट)", "ऑटोट्रेडिंग (डेलिगेशन / Vault)", "24/7 ऑनलाइन सहायता", "सीधी टेलीग्राम सहायता", "उन्नत जोखिम नियंत्रण"] } },
 ];
 
 export default function Pricing() {
