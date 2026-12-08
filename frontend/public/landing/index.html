@@ -359,6 +359,14 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-s
 .co-warn{background:#1a160b;border:1px solid #fbbf2433;color:var(--warn);border-radius:10px;padding:12px;font-size:12.5px;margin:14px 0;line-height:1.5}
 .co-tg{margin-top:14px;background:linear-gradient(135deg,#22D3EE,#8B5CF6)}
 .co-note{font-size:11px;color:var(--faint);text-align:center;margin-top:12px;line-height:1.5}
+
+/* ===== RTL (Arabic) ===== */
+html[dir="rtl"] body{direction:rtl}
+html[dir="rtl"] .num,html[dir="rtl"] .mono-s,html[dir="rtl"] .tp,html[dir="rtl"] .chgp,html[dir="rtl"] .pp,html[dir="rtl"] .metric .mv,html[dir="rtl"] .kpi .v{direction:ltr;unicode-bidi:isolate}
+html[dir="rtl"] .eyebrow::before{margin-left:9px;margin-right:0}
+html[dir="rtl"] .hero-sub,html[dir="rtl"] .sec-head p,html[dir="rtl"] .price .pd{margin-left:0}
+html[dir="rtl"] .co-addr-lab,html[dir="rtl"] .co-note{text-align:right}
+html[dir="rtl"] .lang-sw button{direction:ltr}
 </style>
 </head>
 <body>
@@ -380,7 +388,7 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-s
     <a href="/blog" data-i="nav_blog">Блог</a>
   </div>
   <div class="nav-actions">
-    <div class="lang-sw"><button data-lang="ru" class="on">RU</button><button data-lang="en">EN</button></div>
+    <div class="lang-sw"><button data-lang="ru">RU</button><button data-lang="en">EN</button><button data-lang="es">ES</button><button data-lang="ar">AR</button><button data-lang="hi">HI</button></div>
     <button class="btn btn-ghost" data-i="nav_signin">Войти</button>
     <button class="btn btn-primary" data-i="nav_start">Начать бесплатно</button>
   </div>
@@ -393,7 +401,7 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-s
   <a href="#perf" data-i="nav_perf">Результаты</a>
   <a href="#pricing" data-i="nav_pricing">Тарифы</a>
   <a href="/blog" data-i="nav_blog">Блог</a>
-  <div class="lang-sw mm-lang"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
+  <div class="lang-sw mm-lang"><button data-lang="ru">RU</button><button data-lang="en">EN</button><button data-lang="es">ES</button><button data-lang="ar">AR</button><button data-lang="hi">HI</button></div>
   <div class="mm-actions">
     <button class="btn btn-ghost" data-i="nav_signin">Войти</button>
     <button class="btn btn-primary" data-i="nav_start">Начать бесплатно</button>
@@ -673,7 +681,73 @@ const I={
   bill_mo:'Monthly',bill_yr:'Annual',bill_save:'−20% on annual billing',
   final_h:'The market moves fast.<br>Your <span class="c">intelligence</span> should too.',final_p:'Start with the free radar. No card, no commitment.',final_cta:'Open ALTSR Radar',
   disclaim:'ALTSR does not guarantee profit and does not exclude losses. Anti-scam screening lowers the risk of theft but does not eliminate it or guarantee a token is safe. Crypto trading carries high risk. Paper-trading and backtest figures are not real earned profit.',
-  foot_copy:'© 2026 · Interface mockup',f_product:'Product',f_pricing:'Pricing',f_docs:'Docs',f_sec:'Security',f_risk:'Risk Disclosure'}
+  foot_copy:'© 2026 · Interface mockup',f_product:'Product',f_pricing:'Pricing',f_docs:'Docs',f_sec:'Security',f_risk:'Risk Disclosure'},
+ es:{nav_radar:'Radar',nav_how:'Cómo funciona',nav_perf:'Resultados',nav_strat:'Estrategias',nav_auto:'Auto-trading',nav_pricing:'Precios',nav_docs:'Docs',nav_signin:'Entrar',nav_start:'Empezar gratis',
+  kick1:'Análisis con IA',kick2:'Control de riesgo',kick3:'Auto-trading',
+  hero_h1:'ENCUENTRA LA <span class="c">SEÑAL.</span><br>ADELÁNTATE AL <span class="e">RUIDO.</span>',
+  hero_sub:'ALTSR descubre tokens emergentes, analiza los riesgos y ayuda a automatizar el trading. Datos, señales y control de capital — en un solo sistema.',
+  hero_cta1:'Abrir el radar gratis',hero_cta2:'Ver resultados',
+  trust1:'Acceso temprano',trust2:'Filtro anti-scam',trust3:'Señales con IA',trust4:'Control de riesgo',
+  disc_sub:'SOL · token nuevo',disc_scan:'Escaneando…',
+  strip_desc:'Escaneo del mercado (datos demo)',mk1:'Pools / 24h',mk2:'Tokens analizados',mk3:'Pasaron el filtro (PASS)',mk4:'Señales activas',mk5:'Redes compatibles',mk6:'Ganancia por señales 24h (demo)',sup_tg:'Consulta en Telegram',sup_help:'Soporte 24/7',sup_line:'Soporte online 24/7 y consulta en Telegram — en todos los planes',
+  radar_h:'Primero el veredicto. Luego los números.',radar_p:'Diez tokens nuevos en el plan gratis — cada uno pasó nuestro filtro anti-scam, con una señal clara. Sin gráficos que leer.',
+  radar_card:'Radar de tokens en vivo — Top 10',radar_live:'Actualizando en tiempo real',
+  th_tok:'Token',th_vd:'Veredicto',th_sig:'Señal',th_price:'Precio',th_liq:'Liq.',th_mom:'Momentum 1h',th_bs:'Compra/Venta',
+  lock_t:'200+ tokens más en la versión completa',lock_s:'Feed completo, filtros, historial, alertas y análisis avanzado',lock_btn:'Desbloquear el radar completo',
+  perf_h:'Mira cómo funciona ALTSR',perf_p:'Un recorrido en vídeo con voz por la plataforma: radar, veredictos PASS / REVIEW / BLOCK, análisis de token, auto-trading y planes — en unos noventa segundos.',tour_note:'~1.5 min · con sonido',nav_blog:'Blog',
+  pt_note:'Forward paper · datos demo · desde 1 abr 2026',kpi1:'Rendimiento (demo)',kpi2:'P&L realizado',kpi4:'Caída máxima',eq_today:'hoy',
+  pf1:'Operaciones cerradas',pf2:'Comisiones',pf3:'Slippage medio',pf4:'Inicio de estrategia',
+  empty_h:'Resultados en vivo aún no disponibles',empty_p:'El trading real aún no se ha lanzado. Las operaciones on-chain con enlaces al explorador aparecerán aquí cuando existan. Los datos demo se muestran aparte en la pestaña Paper.',
+  how_h:'El camino de un token por el sistema',how_p:'Cada token pasa por seis etapas. La ejecución automática se activa solo en modos compatibles y tras fijar tus límites.',
+  price_h:'Tres niveles de inteligencia',price_p:'Empieza con el radar gratis. Amplía el acceso cuando realmente necesites una función — sin presión ni urgencia falsa.',
+  bill_mo:'Mensual',bill_yr:'Anual',bill_save:'−20% en pago anual',
+  final_h:'El mercado se mueve rápido.<br>Tu <span class="c">inteligencia</span> también.',final_p:'Empieza con el radar gratis. Sin tarjeta, sin compromiso.',final_cta:'Abrir ALTSR Radar',
+  disclaim:'ALTSR no garantiza beneficios ni excluye pérdidas. El filtro anti-scam reduce el riesgo de robo pero no lo elimina ni garantiza que un token sea seguro. El trading de criptomonedas conlleva alto riesgo. Las cifras de paper-trading y backtest no son ganancias reales.',
+  foot_copy:'© 2026 · Maqueta de interfaz',f_product:'Producto',f_pricing:'Precios',f_docs:'Docs',f_sec:'Seguridad',f_risk:'Aviso de riesgo'},
+ ar:{nav_radar:'الرادار',nav_how:'كيف يعمل',nav_perf:'النتائج',nav_strat:'الاستراتيجيات',nav_auto:'تداول آلي',nav_pricing:'الأسعار',nav_docs:'المستندات',nav_signin:'دخول',nav_start:'ابدأ مجانًا',
+  kick1:'تحليل بالذكاء الاصطناعي',kick2:'إدارة المخاطر',kick3:'تداول آلي',
+  hero_h1:'اعثر على <span class="c">الإشارة.</span><br>اسبق <span class="e">الضجيج.</span>',
+  hero_sub:'يكتشف ALTSR العملات الناشئة، ويحلّل المخاطر، ويساعد على أتمتة التداول. البيانات والإشارات والتحكم في رأس المال — في نظام واحد.',
+  hero_cta1:'افتح الرادار مجانًا',hero_cta2:'شاهد النتائج',
+  trust1:'وصول مبكر',trust2:'فحص الاحتيال',trust3:'إشارات ذكية',trust4:'إدارة المخاطر',
+  disc_sub:'SOL · عملة جديدة',disc_scan:'جارٍ الفحص…',
+  strip_desc:'مسح السوق (بيانات تجريبية)',mk1:'المجمعات / 24س',mk2:'العملات المُحلَّلة',mk3:'اجتازت الفحص (PASS)',mk4:'الإشارات النشطة',mk5:'الشبكات المدعومة',mk6:'أرباح الإشارات 24س (تجريبي)',sup_tg:'استشارة عبر تيليجرام',sup_help:'دعم 24/7',sup_line:'دعم مباشر 24/7 واستشارة عبر تيليجرام — في كل الباقات',
+  radar_h:'الحكم أولًا. الأرقام ثانيًا.',radar_p:'عشر عملات جديدة في الباقة المجانية — كلها اجتازت فحص الاحتيال، مع إشارة واضحة. لا حاجة لقراءة الرسوم البيانية.',
+  radar_card:'رادار العملات المباشر — أفضل 10',radar_live:'يُحدَّث في الوقت الفعلي',
+  th_tok:'العملة',th_vd:'الحكم',th_sig:'الإشارة',th_price:'السعر',th_liq:'السيولة',th_mom:'الزخم 1س',th_bs:'شراء/بيع',
+  lock_t:'200+ عملة إضافية في النسخة الكاملة',lock_s:'تغذية كاملة، فلاتر، سجل، تنبيهات وتحليلات متقدمة',lock_btn:'افتح الرادار الكامل',
+  perf_h:'شاهد كيف يعمل ALTSR',perf_p:'جولة فيديو مصحوبة بصوت في المنصة: الرادار، أحكام PASS / REVIEW / BLOCK، تحليل العملة، التداول الآلي والباقات — في حوالي تسعين ثانية.',tour_note:'~1.5 دقيقة · مع صوت',nav_blog:'المدوّنة',
+  pt_note:'Forward paper · بيانات تجريبية · منذ 1 أبريل 2026',kpi1:'العائد (تجريبي)',kpi2:'الربح/الخسارة المحقق',kpi4:'أقصى تراجع',eq_today:'اليوم',
+  pf1:'الصفقات المغلقة',pf2:'الرسوم',pf3:'متوسط الانزلاق',pf4:'بداية الاستراتيجية',
+  empty_h:'النتائج المباشرة غير متاحة بعد',empty_p:'لم يبدأ التداول الحقيقي بعد. ستظهر هنا الصفقات على السلسلة مع روابط المستكشف عند توفّرها. تُعرض البيانات التجريبية بشكل منفصل في تبويب Paper.',
+  how_h:'رحلة العملة عبر النظام',how_p:'تمرّ كل عملة بست مراحل. يبدأ التنفيذ الآلي فقط في الأوضاع المدعومة وبعد ضبط حدودك.',
+  price_h:'ثلاثة مستويات من الذكاء',price_p:'ابدأ بالرادار المجاني. وسّع وصولك عندما تحتاج ميزة فعلًا — دون ضغط أو إلحاح زائف.',
+  bill_mo:'شهري',bill_yr:'سنوي',bill_save:'−20% عند الدفع السنوي',
+  final_h:'السوق يتحرك بسرعة.<br><span class="c">ذكاؤك</span> كذلك.',final_p:'ابدأ بالرادار المجاني. دون بطاقة، دون التزام.',final_cta:'افتح ALTSR Radar',
+  disclaim:'لا يضمن ALTSR الأرباح ولا يستبعد الخسائر. يقلّل فحص الاحتيال خطر السرقة لكنه لا يلغيه ولا يضمن أمان العملة. ينطوي تداول العملات الرقمية على مخاطر عالية. أرقام التداول الورقي والاختبار الرجعي ليست أرباحًا حقيقية.',
+  foot_copy:'© 2026 · نموذج واجهة',f_product:'المنتج',f_pricing:'الأسعار',f_docs:'المستندات',f_sec:'الأمان',f_risk:'إفصاح المخاطر'},
+ hi:{nav_radar:'रडार',nav_how:'यह कैसे काम करता है',nav_perf:'नतीजे',nav_strat:'रणनीतियाँ',nav_auto:'ऑटो-ट्रेडिंग',nav_pricing:'मूल्य',nav_docs:'दस्तावेज़',nav_signin:'साइन इन',nav_start:'मुफ़्त शुरू करें',
+  kick1:'एआई विश्लेषण',kick2:'जोखिम नियंत्रण',kick3:'ऑटो-ट्रेडिंग',
+  hero_h1:'ढूँढें <span class="c">सिग्नल।</span><br>शोर से <span class="e">आगे रहें।</span>',
+  hero_sub:'ALTSR नए टोकन खोजता है, जोखिमों का विश्लेषण करता है और ट्रेडिंग को स्वचालित करने में मदद करता है। डेटा, सिग्नल और पूँजी नियंत्रण — एक ही सिस्टम में।',
+  hero_cta1:'रडार मुफ़्त खोलें',hero_cta2:'नतीजे देखें',
+  trust1:'जल्दी पहुँच',trust2:'स्कैम जाँच',trust3:'एआई सिग्नल',trust4:'जोखिम नियंत्रण',
+  disc_sub:'SOL · नया टोकन',disc_scan:'स्कैन हो रहा है…',
+  strip_desc:'बाज़ार स्कैन (डेमो डेटा)',mk1:'पूल / 24घं',mk2:'विश्लेषित टोकन',mk3:'जाँच पास (PASS)',mk4:'सक्रिय सिग्नल',mk5:'समर्थित नेटवर्क',mk6:'सिग्नल से कमाई 24घं (डेमो)',sup_tg:'टेलीग्राम परामर्श',sup_help:'24/7 सहायता',sup_line:'24/7 ऑनलाइन सहायता और टेलीग्राम परामर्श — हर प्लान पर',
+  radar_h:'पहले फ़ैसला। फिर आँकड़े।',radar_p:'मुफ़्त प्लान में दस नए टोकन — हर एक हमारी एंटी-स्कैम जाँच से गुज़रा, साफ़ सिग्नल के साथ। कोई चार्ट पढ़ने की ज़रूरत नहीं।',
+  radar_card:'लाइव टोकन रडार — टॉप 10',radar_live:'रियल-टाइम में अपडेट',
+  th_tok:'टोकन',th_vd:'फ़ैसला',th_sig:'सिग्नल',th_price:'कीमत',th_liq:'लिक्व.',th_mom:'मोमेंटम 1घं',th_bs:'खरीद/बिक्री',
+  lock_t:'पूर्ण संस्करण में 200+ और टोकन',lock_s:'पूरा फ़ीड, फ़िल्टर, इतिहास, अलर्ट और उन्नत विश्लेषण',lock_btn:'पूरा रडार अनलॉक करें',
+  perf_h:'देखें ALTSR कैसे काम करता है',perf_p:'प्लेटफ़ॉर्म का आवाज़ के साथ वीडियो टूर: रडार, PASS / REVIEW / BLOCK फ़ैसले, टोकन विश्लेषण, ऑटो-ट्रेडिंग और प्लान — लगभग नब्बे सेकंड में।',tour_note:'~1.5 मिनट · ध्वनि के साथ',nav_blog:'ब्लॉग',
+  pt_note:'Forward paper · डेमो डेटा · 1 अप्रैल 2026 से',kpi1:'रिटर्न (डेमो)',kpi2:'वसूला गया P&L',kpi4:'अधिकतम गिरावट',eq_today:'आज',
+  pf1:'बंद ट्रेड',pf2:'शुल्क',pf3:'औसत स्लिपेज',pf4:'रणनीति शुरुआत',
+  empty_h:'लाइव नतीजे अभी उपलब्ध नहीं',empty_p:'असली ट्रेडिंग अभी शुरू नहीं हुई। एक्सप्लोरर लिंक के साथ ऑन-चेन ट्रेड यहाँ दिखेंगे जब वे मौजूद होंगे। डेमो डेटा Paper टैब में अलग से दिखाया गया है।',
+  how_h:'सिस्टम से होकर टोकन का सफ़र',how_p:'हर टोकन छह चरणों से गुज़रता है। स्वचालित निष्पादन केवल समर्थित मोड में और आपकी सीमाएँ तय करने के बाद चालू होता है।',
+  price_h:'बुद्धिमत्ता के तीन स्तर',price_p:'मुफ़्त रडार से शुरू करें। जब वाकई किसी फ़ीचर की ज़रूरत हो तब पहुँच बढ़ाएँ — कोई दबाव नहीं, कोई झूठी हड़बड़ी नहीं।',
+  bill_mo:'मासिक',bill_yr:'वार्षिक',bill_save:'वार्षिक भुगतान पर −20%',
+  final_h:'बाज़ार तेज़ चलता है।<br>आपकी <span class="c">बुद्धिमत्ता</span> भी।',final_p:'मुफ़्त रडार से शुरू करें। कोई कार्ड नहीं, कोई प्रतिबद्धता नहीं।',final_cta:'ALTSR रडार खोलें',
+  disclaim:'ALTSR न लाभ की गारंटी देता है न हानि को बाहर करता है। एंटी-स्कैम जाँच चोरी का जोखिम घटाती है पर उसे ख़त्म नहीं करती और न टोकन की सुरक्षा की गारंटी देती है। क्रिप्टो ट्रेडिंग में उच्च जोखिम है। पेपर-ट्रेडिंग और बैकटेस्ट के आँकड़े असली कमाई नहीं हैं।',
+  foot_copy:'© 2026 · इंटरफ़ेस मॉकअप',f_product:'उत्पाद',f_pricing:'मूल्य',f_docs:'दस्तावेज़',f_sec:'सुरक्षा',f_risk:'जोखिम प्रकटीकरण'}
 };
 
 const T=[
@@ -719,16 +793,32 @@ const PLANS={
   {k:'free',badge:'',name:'FREE',n:'— Explore',desc:'Try the radar and see the platform’s value.',btn:'Get started',feat:false,soon:'',li:['5 tokens in the free radar','Basic risk checks','Limited analytics','Introductory access']},
   {k:'pro',badge:'🔥 Popular',name:'PREMIUM',n:'— Intelligence',desc:'Full radar, AI signals and portfolio analytics.',btn:'Choose PREMIUM',feat:true,soon:'',li:['Full radar + token history','AI signals and advanced analytics','Paper trading, filters, watchlist','Telegram alerts']},
   {k:'auto',badge:'👑 Max profit',gold:true,name:'ELITE',n:'— Autonomous',desc:'Automated trading of allocated capital under your limits.',btn:'Choose ELITE',feat:false,soon:'Launches after audit and separate approval',li:['Everything in PREMIUM','Non-custodial delegation / trading vault','Capital and risk limits','Emergency stop and permission revocation']}
+ ],
+ es:[
+  {k:'free',badge:'',name:'FREE',n:'— Explore',desc:'Prueba el radar y descubre el valor de la plataforma.',btn:'Empezar gratis',feat:false,soon:'',li:['5 tokens en el radar gratis','Comprobaciones de riesgo básicas','Analítica limitada','Acceso introductorio']},
+  {k:'pro',badge:'🔥 Popular',name:'PREMIUM',n:'— Intelligence',desc:'Radar completo, señales con IA y analítica de cartera.',btn:'Elegir PREMIUM',feat:true,soon:'',li:['Radar completo + historial de tokens','Señales con IA y analítica avanzada','Paper trading, filtros, watchlist','Alertas de Telegram']},
+  {k:'auto',badge:'👑 Máximo beneficio',gold:true,name:'ELITE',n:'— Autonomous',desc:'Trading automático de capital asignado bajo tus límites.',btn:'Elegir ELITE',feat:false,soon:'Se lanza tras auditoría y aprobación aparte',li:['Todo lo de PREMIUM','Delegación non-custodial / vault de trading','Límites de capital y riesgo','Parada de emergencia y revocación de permisos']}
+ ],
+ ar:[
+  {k:'free',badge:'',name:'FREE',n:'— Explore',desc:'جرّب الرادار واكتشف قيمة المنصة.',btn:'ابدأ مجانًا',feat:false,soon:'',li:['5 عملات في الرادار المجاني','فحوص مخاطر أساسية','تحليلات محدودة','وصول تعريفي']},
+  {k:'pro',badge:'🔥 شائع',name:'PREMIUM',n:'— Intelligence',desc:'رادار كامل، إشارات ذكية وتحليلات للمحفظة.',btn:'اختر PREMIUM',feat:true,soon:'',li:['رادار كامل + سجل العملات','إشارات ذكية وتحليلات متقدمة','تداول ورقي، فلاتر، قائمة متابعة','تنبيهات تيليجرام']},
+  {k:'auto',badge:'👑 أقصى ربح',gold:true,name:'ELITE',n:'— Autonomous',desc:'تداول آلي لرأس مال مخصّص ضمن حدودك.',btn:'اختر ELITE',feat:false,soon:'يُطلق بعد التدقيق وموافقة منفصلة',li:['كل مزايا PREMIUM','تفويض غير احتجازي / خزنة تداول','حدود رأس المال والمخاطر','إيقاف طارئ وسحب الأذونات']}
+ ],
+ hi:[
+  {k:'free',badge:'',name:'FREE',n:'— Explore',desc:'रडार आज़माएँ और प्लेटफ़ॉर्म की उपयोगिता समझें।',btn:'मुफ़्त शुरू करें',feat:false,soon:'',li:['मुफ़्त रडार में 5 टोकन','बुनियादी जोखिम जाँच','सीमित विश्लेषण','परिचयात्मक पहुँच']},
+  {k:'pro',badge:'🔥 लोकप्रिय',name:'PREMIUM',n:'— Intelligence',desc:'पूरा रडार, एआई सिग्नल और पोर्टफ़ोलियो विश्लेषण।',btn:'PREMIUM चुनें',feat:true,soon:'',li:['पूरा रडार + टोकन इतिहास','एआई सिग्नल और उन्नत विश्लेषण','पेपर ट्रेडिंग, फ़िल्टर, वॉचलिस्ट','टेलीग्राम अलर्ट']},
+  {k:'auto',badge:'👑 अधिकतम लाभ',gold:true,name:'ELITE',n:'— Autonomous',desc:'आपकी सीमाओं के तहत आवंटित पूँजी की स्वचालित ट्रेडिंग।',btn:'ELITE चुनें',feat:false,soon:'ऑडिट और अलग मंज़ूरी के बाद लॉन्च',li:['PREMIUM का सब कुछ','नॉन-कस्टोडियल डेलिगेशन / ट्रेडिंग वॉल्ट','पूँजी और जोखिम सीमाएँ','आपातकालीन रोक और अनुमति वापसी']}
  ]
 };
 
-let lang=(function(){try{var s=localStorage.getItem('altsr_lang');if(s==='ru'||s==='en')return s;}catch(e){}var n=(navigator.language||navigator.userLanguage||'en').toLowerCase();return n.indexOf('ru')===0?'ru':'en';})(),bill='mo',mode='paper',sel=0;
+var LANGS5=['ru','en','es','ar','hi'];
+let lang=(function(){try{var s=localStorage.getItem('altsr_lang');if(LANGS5.indexOf(s)>=0)return s;}catch(e){}var n=(navigator.language||navigator.userLanguage||'en').toLowerCase();for(var i=0;i<LANGS5.length;i++){if(n.indexOf(LANGS5[i])===0)return LANGS5[i];}return 'en';})(),bill='mo',mode='paper',sel=0;
 const VD={pass:['vd-pass','PASS'],review:['vd-review','REVIEW'],block:['vd-block','BLOCK']};
 const SG={buy:['sg-buy','BUY'],watch:['sg-watch','WATCH'],avoid:['sg-avoid','AVOID']};
 const CK=`<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const perLab={ru:{mo:'/ мес',yr:'/ год'},en:{mo:'/ mo',yr:'/ yr'}};
+const perLab={ru:{mo:'/ мес',yr:'/ год'},en:{mo:'/ mo',yr:'/ yr'},es:{mo:'/ mes',yr:'/ año'},ar:{mo:'/ شهر',yr:'/ سنة'},hi:{mo:'/ माह',yr:'/ वर्ष'}};
 
-function applyStatic(){const d=I[lang];document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(d[k]!=null){if(el.hasAttribute('data-html'))el.innerHTML=d[k];else el.textContent=d[k]}});document.documentElement.lang=lang}
+function applyStatic(){const d=Object.assign({},I.en,I[lang]||{});document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(d[k]!=null){if(el.hasAttribute('data-html'))el.innerHTML=d[k];else el.textContent=d[k]}});document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar')?'rtl':'ltr'}
 
 const tb=document.getElementById('rtb');
 const FREE_N=5;
@@ -758,13 +848,16 @@ function renderTable(){tb.innerHTML=T.slice(0,FREE_N).map(row).join('')+T.slice(
 
 const dEl=document.getElementById('detail');
 const DT={ru:{tabs:['Обзор','Риски','Ончейн','AI-анализ'],sigLab:'Сигнал ALTSR AI',note:'Уверенность модели — не гарантия прибыли.',whyT:'Почему такой вердикт',buy:'Открыть полный анализ',chart:'Только на график'},
- en:{tabs:['Overview','Risks','On-chain','AI'],sigLab:'ALTSR AI signal',note:'Model confidence is not a profit guarantee.',whyT:'Why this verdict',buy:'Open full analysis',chart:'Chart only'}};
+ en:{tabs:['Overview','Risks','On-chain','AI'],sigLab:'ALTSR AI signal',note:'Model confidence is not a profit guarantee.',whyT:'Why this verdict',buy:'Open full analysis',chart:'Chart only'},
+ es:{tabs:['Resumen','Riesgos','On-chain','IA'],sigLab:'Señal de ALTSR AI',note:'La confianza del modelo no garantiza beneficios.',whyT:'Por qué este veredicto',buy:'Abrir análisis completo',chart:'Solo gráfico'},
+ ar:{tabs:['نظرة عامة','المخاطر','على السلسلة','الذكاء'],sigLab:'إشارة ALTSR AI',note:'ثقة النموذج ليست ضمانًا للربح.',whyT:'لماذا هذا الحكم',buy:'افتح التحليل الكامل',chart:'الرسم فقط'},
+ hi:{tabs:['अवलोकन','जोखिम','ऑन-चेन','एआई'],sigLab:'ALTSR AI सिग्नल',note:'मॉडल का भरोसा लाभ की गारंटी नहीं।',whyT:'यह फ़ैसला क्यों',buy:'पूरा विश्लेषण खोलें',chart:'केवल चार्ट'}};
 let dpTab=0;
 function dpSig(t,g,canBuy,sl){return `<div class="sigrow"><div class="sh"><span class="lab">${g.sigLab}</span>${canBuy?`<span class="sig-big">⚡ ${sl} ${t.conf}%</span>`:`<span class="sig-big" style="color:var(--danger)">✕ AVOID</span>`}</div>
     <div class="meter"><i data-w="${canBuy?t.conf:8}" ${canBuy?'':'style="background:#f8717155"'}></i></div><div class="note">${g.note}</div></div>`;}
 function dpWhy(t,li,title){return `<div class="why-t">${title}</div>
   <div class="why">${t.why.map(w=>`<div class="w"><span class="ck ${w[0]==='wn'?'wn':''}">${w[0]==='wn'?'!':'✓'}</span>${w[li+1]}</div>`).join('')}</div>`;}
-function dpBody(t){const li=lang==='ru'?0:1;const g=DT[lang];const canBuy=t.sig!=='avoid';const[,sl]=SG[t.sig];
+function dpBody(t){const li=lang==='ru'?0:1;const g=DT[lang]||DT.en;const canBuy=t.sig!=='avoid';const[,sl]=SG[t.sig];
  if(dpTab===1){const warns=t.why.filter(w=>w[0]==='wn').length;
    return dpWhy(t,li,lang==='en'?'Risk checks':'Проверки рисков')+
     `<div class="note" style="margin-top:12px">${warns?(lang==='en'?warns+' warning(s) · verdict '+VD[t.vd][1]:'Предупреждений: '+warns+' · вердикт '+VD[t.vd][1]):(lang==='en'?'No red flags · verdict '+VD[t.vd][1]:'Красных флагов нет · вердикт '+VD[t.vd][1])}</div>`;}
@@ -772,7 +865,7 @@ function dpBody(t){const li=lang==='ru'?0:1;const g=DT[lang];const canBuy=t.sig!
    return `<div class="dp-grid">${rows.map(r=>`<div class="dp-cell"><div class="dp-k">${r[0]}</div><div class="dp-v">${r[1]}</div></div>`).join('')}</div>`;}
  if(dpTab===3)return dpSig(t,g,canBuy,sl)+`<div style="font-size:13.5px;color:#cdd6e4;line-height:1.7">${t.ai[li]}</div>`;
  return dpSig(t,g,canBuy,sl)+`<div style="font-size:13px;color:#cdd6e4;line-height:1.6;margin-bottom:16px">${t.ai[li]}</div>`+dpWhy(t,li,g.whyT);}
-function detail(t){const canBuy=t.sig!=='avoid';const g=DT[lang];
+function detail(t){const canBuy=t.sig!=='avoid';const g=DT[lang]||DT.en;
  return `<div class="dp-head"><div class="ic" style="background:${t.col}">${t.tick.slice(0,2)}</div>
    <div><div class="dp-title">$${t.tick} <span class="vd ${VD[t.vd][0]}">${VD[t.vd][1]}</span></div><div class="dp-addr">${t.chain} · ${t.addr} <span class="cp">⧉</span></div></div></div>
   <div class="dp-tabs">${g.tabs.map((x,i)=>`<button class="${i===dpTab?'on':''}" data-dt="${i}">${x}</button>`).join('')}</div>
@@ -784,7 +877,10 @@ tb.addEventListener('click',e=>{const r=e.target.closest('.rowx');if(r)select(+r
 dEl.addEventListener('click',e=>{const b=e.target.closest('.dp-tabs button');if(!b)return;dpTab=+b.dataset.dt;dEl.querySelectorAll('.dp-tabs button').forEach(x=>x.classList.toggle('on',x===b));const body=dEl.querySelector('#dpBody');if(body){body.innerHTML=dpBody(T[sel]);animMeter(body);}});
 
 const STEPS={ru:[['Discover','Поиск новых токенов'],['Verify','Проверка рисков'],['Analyze','AI-анализ и сигнал'],['Simulate','Тест стратегии'],['Execute','Автоторговля под лимитами'],['Monitor','Контроль и отчётность']],
- en:[['Discover','Finding new tokens'],['Verify','Risk screening'],['Analyze','AI analysis and signal'],['Simulate','Strategy testing'],['Execute','Auto-trading under limits'],['Monitor','Control and reporting']]};
+ en:[['Discover','Finding new tokens'],['Verify','Risk screening'],['Analyze','AI analysis and signal'],['Simulate','Strategy testing'],['Execute','Auto-trading under limits'],['Monitor','Control and reporting']],
+ es:[['Discover','Encontrar nuevos tokens'],['Verify','Filtro de riesgo'],['Analyze','Análisis con IA y señal'],['Simulate','Prueba de estrategia'],['Execute','Auto-trading con límites'],['Monitor','Control e informes']],
+ ar:[['Discover','العثور على عملات جديدة'],['Verify','فحص المخاطر'],['Analyze','تحليل ذكي وإشارة'],['Simulate','اختبار الاستراتيجية'],['Execute','تداول آلي ضمن الحدود'],['Monitor','المراقبة والتقارير']],
+ hi:[['Discover','नए टोकन खोजना'],['Verify','जोखिम जाँच'],['Analyze','एआई विश्लेषण और सिग्नल'],['Simulate','रणनीति परीक्षण'],['Execute','सीमाओं के तहत ऑटो-ट्रेडिंग'],['Monitor','नियंत्रण और रिपोर्टिंग']]};
 const ICONS=[
  /* Discover — radar target */'<circle cx="10" cy="10" r="7.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="3.8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="1.5" fill="currentColor"/>',
  /* Verify — filled shield + check */'<path d="M10 1.8l6.2 2.5v4.2c0 4-2.7 6.7-6.2 7.7-3.5-1-6.2-3.7-6.2-7.7V4.3z" fill="currentColor" opacity=".18"/><path d="M10 1.8l6.2 2.5v4.2c0 4-2.7 6.7-6.2 7.7-3.5-1-6.2-3.7-6.2-7.7V4.3z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7.2 9.9l1.9 1.9 3.6-3.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -793,7 +889,7 @@ const ICONS=[
  /* Execute — solid bolt */'<path d="M11 2L4.6 11H9l-1 7 7.4-9.6H10.6z" fill="currentColor"/>',
  /* Monitor — gauge */'<path d="M3.4 14.5a7 7 0 0113.2 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M10 14l3.4-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="14" r="1.5" fill="currentColor"/>'
 ];
-function renderSteps(){document.getElementById('pipe').innerHTML=STEPS[lang].map((s,idx)=>{
+function renderSteps(){document.getElementById('pipe').innerHTML=(STEPS[lang]||STEPS.en).map((s,idx)=>{
  return `<div class="flow-card"><div class="fc-num">0${idx+1}</div><div class="fc-badge"><svg width="24" height="24" viewBox="0 0 20 20">${ICONS[idx]}</svg></div><h4>${s[0]}</h4><p>${s[1]}</p></div>`}).join('')}
 
 const PLAN_IC={
@@ -801,7 +897,7 @@ const PLAN_IC={
  pro:'<svg width="24" height="24" viewBox="0 0 20 20" fill="none"><path d="M5.5 3h9l3 4-7.5 10L2.5 7z" fill="currentColor" opacity=".18"/><path d="M5.5 3h9l3 4-7.5 10L2.5 7z M2.5 7h15M7.5 3l2.5 4 2.5-4M10 7v10" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>',
  auto:'<svg width="24" height="24" viewBox="0 0 20 20" fill="none"><path d="M3 6.5l3.2 3.2L10 4l3.8 5.7L17 6.5l-1.3 9.5H4.3z" fill="currentColor" opacity=".18"/><path d="M3 6.5l3.2 3.2L10 4l3.8 5.7L17 6.5l-1.3 9.5H4.3z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="3" cy="6.5" r="1.1" fill="currentColor"/><circle cx="17" cy="6.5" r="1.1" fill="currentColor"/><circle cx="10" cy="4" r="1.1" fill="currentColor"/></svg>'};
 const PLAN_C={free:['#22D3EE','#22d3ee1a','#22d3ee33'],pro:['#34D399','#34d3991a','#34d39933'],auto:['#FBBF24','#fbbf241a','#fbbf2433']};
-function renderPrices(){document.getElementById('prices').innerHTML=PLANS[lang].map(p=>{const pr=PRICE[p.k][bill];const per=p.k==='free'?'':perLab[lang][bill];const c=PLAN_C[p.k];
+function renderPrices(){document.getElementById('prices').innerHTML=(PLANS[lang]||PLANS.en).map(p=>{const pr=PRICE[p.k][bill];const per=p.k==='free'?'':(perLab[lang]||perLab.en)[bill];const c=PLAN_C[p.k];
  return `<div class="price ${p.feat?'feat':''} ${p.gold?'gold':''}">${p.badge?`<div class="tag">${p.badge}</div>`:''}
   <div class="tic" style="color:${c[0]};background:${c[1]};border:1px solid ${c[2]}">${PLAN_IC[p.k]}</div>
   <div class="pn"><b>${p.name}</b> ${p.n}</div><div class="pp">${pr}<small>${per}</small></div><div class="pd">${p.desc}</div>
@@ -861,6 +957,23 @@ const help=()=>window.open('https://t.me/altsr_manager','_blank','noopener');
 })();
 
 renderTable();select(0);renderSteps();renderPrices();setLang(lang);
+
+/* ===== geo-IP language on first visit (saved manual choice always wins) ===== */
+(function(){
+ var saved; try{saved=localStorage.getItem('altsr_lang');}catch(e){}
+ if(LANGS5.indexOf(saved)>=0) return; // user already picked a language
+ var MAP={
+  ru:['RU','BY','KZ','KG','TJ','UZ','AM','AZ'],
+  es:['ES','MX','AR','CO','CL','PE','VE','EC','GT','CU','BO','DO','HN','PY','SV','NI','CR','PA','UY'],
+  ar:['SA','AE','EG','IQ','DZ','MA','SD','YE','SY','TN','JO','LY','LB','PS','OM','KW','QA','BH','MR'],
+  hi:['IN']
+ };
+ fetch('https://ipapi.co/country/').then(function(r){return r.text();}).then(function(c){
+  c=(c||'').trim().toUpperCase(); if(c.length!==2) return;
+  var L='en'; for(var k in MAP){ if(MAP[k].indexOf(c)>=0){L=k;break;} }
+  if(L!==lang) setLang(L);
+ }).catch(function(){});
+})();
 </script>
 
 <!-- altsr-bands-v4: durable, baked into repo. TOP strip = real demo account (/api/public/paper). BOTTOM band = real scan metrics (/api/public/radar). Replacing the top strip's inner HTML drops id="m1"/id="earn", so the base random-increment intervals become no-ops (no fabricated numbers). -->
@@ -927,7 +1040,7 @@ renderTable();select(0);renderSteps();renderPrices();setLang(lang);
 
 /* ===== crypto checkout via NOWPayments ===== */
 (function(){
- var L=function(r,e){return lang==='en'?e:r;};
+ var L=function(r,e){return lang==='ru'?r:e;};
  var TIER={pro:'pro',auto:'autonomous'}; /* landing plan key -> backend tier */
  var TG='https://t.me/altsr_manager';
  var ov=document.getElementById('co'),body=document.getElementById('co-body');
@@ -935,7 +1048,7 @@ renderTable();select(0);renderSteps();renderPrices();setLang(lang);
  function open(){ov.hidden=false;document.body.style.overflow='hidden';}
  function render(html){body.innerHTML=html;var x=body.querySelector('.co-x');if(x)x.onclick=close;}
  function head(title,sub){return '<div class="co-head"><div><div class="co-title">'+title+'</div>'+(sub?'<div class="co-sub">'+sub+'</div>':'')+'</div><button class="co-x" aria-label="close">✕</button></div>';}
- function planInfo(k){var list=(typeof PLANS!=='undefined')?(PLANS[lang]||PLANS.ru):[];var p=(list||[]).find(function(x){return x.k===k;})||{};var pr=((typeof PRICE!=='undefined')&&PRICE[k])?PRICE[k][bill]:'';return {name:p.name||k.toUpperCase(),price:pr,per:bill==='yr'?L('/год','/yr'):L('/мес','/mo')};}
+ function planInfo(k){var list=(typeof PLANS!=='undefined')?(PLANS[lang]||PLANS.en):[];var p=(list||[]).find(function(x){return x.k===k;})||{};var pr=((typeof PRICE!=='undefined')&&PRICE[k])?PRICE[k][bill]:'';return {name:p.name||k.toUpperCase(),price:pr,per:bill==='yr'?L('/год','/yr'):L('/мес','/mo')};}
  function token(){try{return localStorage.getItem('altsr_token');}catch(e){return null;}}
  window.openCheckout=function(k){if(k==='free'){location.href='/radar';return;}open();stepPlan(k);};
  function stepPlan(k){var p=planInfo(k);
