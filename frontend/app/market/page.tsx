@@ -7,6 +7,7 @@ import {
   type MarketRow, type MarketCategory, type Candle,
 } from "@/lib/api";
 import { useLang } from "@/components/LangProvider";
+import type { Lang } from "@/lib/i18n";
 import LangSwitcher from "@/components/LangSwitcher";
 
 // ---- helpers ----
@@ -43,11 +44,11 @@ function Badge({ v, risk }: { v: string | null; risk: number | null }) {
 }
 
 // ---- Свечной график (реальные OHLCV из нашего /api/public/ohlcv) ----
-function ChartModal({ row, lang, onClose }: { row: MarketRow; lang: "ru" | "en"; onClose: () => void }) {
+function ChartModal({ row, lang, onClose }: { row: MarketRow; lang: Lang; onClose: () => void }) {
   const cref = useRef<HTMLCanvasElement | null>(null);
   const [tf, setTf] = useState<"minute" | "hour" | "day">("hour");
-  const [msg, setMsg] = useState<string>(lang === "en" ? "Loading…" : "Загрузка…");
-  const tr = (ru: string, en: string) => (lang === "en" ? en : ru);
+  const [msg, setMsg] = useState<string>(lang === "ru" ? "Загрузка…" : "Loading…");
+  const tr = (ru: string, en: string) => (lang === "ru" ? ru : en);
 
   const draw = useCallback((candles: Candle[]) => {
     const cv = cref.current;
@@ -93,7 +94,7 @@ function ChartModal({ row, lang, onClose }: { row: MarketRow; lang: "ru" | "en";
 
   useEffect(() => {
     let alive = true;
-    setMsg(lang === "en" ? "Loading…" : "Загрузка…");
+    setMsg(lang === "ru" ? "Загрузка…" : "Loading…");
     const pool = row.pair_address || row.address;
     fetchOhlcv(row.chain, pool, tf, 120).then((d) => {
       if (!alive) return;
@@ -162,7 +163,7 @@ function fmtPrice(p: number) {
 
 export default function MarketPage() {
   const { lang } = useLang();
-  const tr = (ru: string, en: string) => (lang === "en" ? en : ru);
+  const tr = (ru: string, en: string) => (lang === "ru" ? ru : en);
   const [tab, setTab] = useState<TabKey>("trending");
   const [chain, setChain] = useState<string>("");
   const [rows, setRows] = useState<MarketRow[]>([]);
@@ -277,8 +278,8 @@ export default function MarketPage() {
 }
 
 function MarketTable({ rows, loading, tab, lang, onChart }:
-  { rows: MarketRow[]; loading: boolean; tab: TabKey; lang: "ru" | "en"; onChart: (r: MarketRow) => void }) {
-  const tr = (ru: string, en: string) => (lang === "en" ? en : ru);
+  { rows: MarketRow[]; loading: boolean; tab: TabKey; lang: Lang; onChart: (r: MarketRow) => void }) {
+  const tr = (ru: string, en: string) => (lang === "ru" ? ru : en);
   if (loading && !rows.length) return <div className="glass rounded-2xl p-10 text-center text-muted">{tr("Загрузка…", "Loading…")}</div>;
   if (!rows.length) return (
     <div className="glass rounded-2xl p-10 text-center text-muted">
@@ -338,8 +339,8 @@ function MarketTable({ rows, loading, tab, lang, onChart }:
 }
 
 function CategoriesView({ cats, loading, lang, onOpen }:
-  { cats: MarketCategory[]; loading: boolean; lang: "ru" | "en"; onOpen: (chain: string, address: string, pair: string | null) => void }) {
-  const tr = (ru: string, en: string) => (lang === "en" ? en : ru);
+  { cats: MarketCategory[]; loading: boolean; lang: Lang; onOpen: (chain: string, address: string, pair: string | null) => void }) {
+  const tr = (ru: string, en: string) => (lang === "ru" ? ru : en);
   if (loading && !cats.length) return <div className="glass rounded-2xl p-10 text-center text-muted">{tr("Загрузка…", "Loading…")}</div>;
   if (!cats.length) return <div className="glass rounded-2xl p-10 text-center text-muted">{tr("Категории пока пустые.", "No categories yet.")}</div>;
   return (
