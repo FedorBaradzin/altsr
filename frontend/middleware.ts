@@ -7,7 +7,11 @@ import type { NextRequest } from "next/server";
 export function middleware(req: NextRequest) {
   if (req.cookies.get("lang")) return NextResponse.next();
   const al = (req.headers.get("accept-language") || "").trim().toLowerCase();
-  const lang = al.startsWith("ru") ? "ru" : "en";
+  const lang = al.startsWith("ru") ? "ru"
+    : al.startsWith("es") ? "es"
+    : al.startsWith("ar") ? "ar"
+    : al.startsWith("hi") ? "hi"
+    : "en";
   const res = NextResponse.next();
   res.cookies.set("lang", lang, { path: "/", maxAge: 60 * 60 * 24 * 365 });
   return res;
