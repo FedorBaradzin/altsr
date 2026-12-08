@@ -5,7 +5,7 @@ import { fetchArticles } from "@/lib/api";
 import LangSwitcher from "@/components/LangSwitcher";
 import { LANG_COOKIE, normalizeLang, translate, type Lang } from "@/lib/i18n";
 
-const BLOG_META: Record<Lang, { title: string; desc: string }> = {
+const BLOG_META: Partial<Record<Lang, { title: string; desc: string }>> = {
   en: {
     title: "Crypto News & Token Research",
     desc: "Daily, original breakdowns of new-token catalysts — listings, exploits, unlocks and audits — with a screening-first, no-hype take. Not financial advice.",
@@ -18,7 +18,7 @@ const BLOG_META: Record<Lang, { title: string; desc: string }> = {
 
 export function generateMetadata(): Metadata {
   const lang = normalizeLang(cookies().get(LANG_COOKIE)?.value);
-  const m = BLOG_META[lang];
+  const m = BLOG_META[lang] || BLOG_META.en!;
   return {
     title: m.title,
     description: m.desc,

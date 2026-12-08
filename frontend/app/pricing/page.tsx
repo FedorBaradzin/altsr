@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/pricing", languages: { en: "/pricing", ru: "/pricing" } },
 };
 
-type Plan = { id: string; name: string; price: number; highlight?: boolean; features: Record<Lang, string[]> };
+type Plan = { id: string; name: string; price: number; highlight?: boolean; features: Partial<Record<Lang, string[]>> };
 
 const PLANS: Plan[] = [
   { id: "free", name: "Free", price: 0, features: {
@@ -55,7 +55,7 @@ export default function Pricing() {
               {p.price > 0 ? `$${p.price}` : "$0"}<span className="text-sm font-normal text-muted">{t("pricing.perMonth")}</span>
             </div>
             <ul className="mb-6 flex-1 space-y-2 text-sm text-[#cdd6e6]">
-              {p.features[lang].map((f) => (
+              {(p.features[lang] || p.features.en || []).map((f) => (
                 <li key={f} className="flex gap-2"><span className="text-pass">✓</span>{f}</li>
               ))}
             </ul>
