@@ -925,62 +925,46 @@ renderTable();select(0);renderSteps();renderPrices();setLang(lang);
  menu.querySelectorAll('.mm-actions .btn').forEach(function(b){b.addEventListener('click',function(){set(false);});});
 })();
 
-/* ===== crypto checkout (plan -> crypto -> coin -> chain -> wallet) ===== */
+/* ===== crypto checkout via NOWPayments ===== */
 (function(){
  var L=function(r,e){return lang==='en'?e:r;};
- var COINS=[
-  {id:'USDT',name:'Tether',chains:['TRC20','ERC20','BEP20','SOL']},
-  {id:'USDC',name:'USD Coin',chains:['ERC20','BEP20','SOL','POLYGON']},
-  {id:'BTC',name:'Bitcoin',chains:['BTC']},
-  {id:'ETH',name:'Ethereum',chains:['ERC20','ARBITRUM']},
-  {id:'SOL',name:'Solana',chains:['SOL']},
-  {id:'BNB',name:'BNB',chains:['BEP20']},
-  {id:'TON',name:'Toncoin',chains:['TON']}
- ];
- /* ⚠️ ПОДСТАВЬ СЮДА РЕАЛЬНЫЕ АДРЕСА ПРИЁМА по каждой сети (строкой). Пусто => показываем просьбу написать в поддержку. */
- var ADDR={TRC20:'',ERC20:'',BEP20:'',SOL:'',POLYGON:'',BTC:'',ARBITRUM:'',TON:''};
+ var TIER={pro:'pro',auto:'autonomous'}; /* landing plan key -> backend tier */
  var TG='https://t.me/altsr_manager';
- var st={plan:null,coin:null,chain:null};
  var ov=document.getElementById('co'),body=document.getElementById('co-body');
  function close(){ov.hidden=true;document.body.style.overflow='';}
  function open(){ov.hidden=false;document.body.style.overflow='hidden';}
- function render(html,backFn){body.innerHTML=html;var x=body.querySelector('.co-x');if(x)x.onclick=close;var bk=body.querySelector('.co-back');if(bk&&backFn)bk.onclick=backFn;}
- function head(title,sub,hasBack){return '<div class="co-head"><div>'+(hasBack?'<button class="co-back">‹ '+L('Назад','Back')+'</button>':'')+'<div class="co-title">'+title+'</div>'+(sub?'<div class="co-sub">'+sub+'</div>':'')+'</div><button class="co-x" aria-label="close">✕</button></div>';}
+ function render(html){body.innerHTML=html;var x=body.querySelector('.co-x');if(x)x.onclick=close;}
+ function head(title,sub){return '<div class="co-head"><div><div class="co-title">'+title+'</div>'+(sub?'<div class="co-sub">'+sub+'</div>':'')+'</div><button class="co-x" aria-label="close">✕</button></div>';}
  function planInfo(k){var list=(typeof PLANS!=='undefined')?(PLANS[lang]||PLANS.ru):[];var p=(list||[]).find(function(x){return x.k===k;})||{};var pr=((typeof PRICE!=='undefined')&&PRICE[k])?PRICE[k][bill]:'';return {name:p.name||k.toUpperCase(),price:pr,per:bill==='yr'?L('/год','/yr'):L('/мес','/mo')};}
- window.openCheckout=function(k){if(k==='free'){location.href='/radar';return;}st={plan:k,coin:null,chain:null};open();stepPlan();};
- function stepPlan(){var p=planInfo(st.plan);
-  render(head(L('Оформление','Checkout'),'',false)+
+ function token(){try{return localStorage.getItem('altsr_token');}catch(e){return null;}}
+ window.openCheckout=function(k){if(k==='free'){location.href='/radar';return;}open();stepPlan(k);};
+ function stepPlan(k){var p=planInfo(k);
+  render(head(L('Оформление подписки','Checkout'),p.name+' · '+p.price+' '+p.per)+
    '<div class="co-plan"><div class="co-plan-n">'+p.name+'</div><div class="co-plan-p">'+p.price+'<span>'+p.per+'</span></div></div>'+
-   '<div class="co-pay-opts"><button class="co-opt on"><span>🪙</span> '+L('Оплатить криптовалютой','Pay with crypto')+'</button>'+
+   '<div class="co-pay-opts"><button class="co-opt on" id="co-crypto"><span>🪙</span> '+L('Оплатить криптовалютой','Pay with crypto')+'</button>'+
    '<button class="co-opt co-opt-dim" disabled><span>💳</span> '+L('Банковская карта (скоро)','Bank card (soon)')+'</button></div>'+
-   '<button class="co-next" id="co-next">'+L('Продолжить','Continue')+' →</button>',null);
-  body.querySelector('#co-next').onclick=stepCoin;
+   '<div class="co-note" style="text-align:left">'+L('Монету и сеть вы выберете на защищённой странице NOWPayments.','You will choose the coin and network on the secure NOWPayments page.')+'</div>');
+  body.querySelector('#co-crypto').onclick=function(){pay(k);};
  }
- function stepCoin(){
-  render(head(L('Выберите монету','Choose coin'),L('Чем вы платите','What you pay with'),stepPlan)+
-   '<div class="co-grid">'+COINS.map(function(c){return '<button class="co-cell" data-coin="'+c.id+'"><div class="co-coin-ic">'+c.id+'</div><div class="co-coin-n">'+c.name+'</div></button>';}).join('')+'</div>',stepPlan);
-  body.querySelectorAll('[data-coin]').forEach(function(b){b.onclick=function(){st.coin=b.dataset.coin;stepChain();};});
+ function stepAuth(k){
+  render(head(L('Нужен аккаунт','Sign in required'),L('Подписка привязывается к аккаунту','A subscription is tied to your account'))+
+   '<div class="co-note" style="text-align:left;margin:0 0 16px">'+L('Войдите или создайте аккаунт, затем вернитесь к тарифу и нажмите оплату снова.','Sign in or create an account, then return to the plan and tap pay again.')+'</div>'+
+   '<button class="co-next" id="co-login">'+L('Войти','Sign in')+'</button>'+
+   '<button class="co-opt" id="co-reg" style="margin-top:10px;justify-content:center">'+L('Создать аккаунт','Create account')+'</button>');
+  body.querySelector('#co-login').onclick=function(){location.href='/login';};
+  body.querySelector('#co-reg').onclick=function(){location.href='/radar';};
  }
- function stepChain(){var c=COINS.find(function(x){return x.id===st.coin;})||{chains:[]};
-  render(head(L('Выберите сеть','Choose network'),st.coin,stepCoin)+
-   '<div class="co-grid">'+c.chains.map(function(ch){return '<button class="co-cell" data-chain="'+ch+'"><div class="co-chain">'+ch+'</div></button>';}).join('')+'</div>',stepCoin);
-  body.querySelectorAll('[data-chain]').forEach(function(b){b.onclick=function(){st.chain=b.dataset.chain;stepPay();};});
+ function stepMsg(title,msg){
+  render(head(title,'')+'<div class="co-warn">'+msg+'</div>'+
+   '<a class="co-tg" href="'+TG+'" target="_blank" rel="noreferrer">'+L('Написать в поддержку','Message support')+'</a>');
  }
- function stepPay(){var p=planInfo(st.plan);var addr=ADDR[st.chain]||'';var have=addr&&addr.length>6&&!/^YOUR_/.test(addr);
-  var oid='ALT-'+Date.now().toString(36).toUpperCase().slice(-6);
-  var shown=have?addr:L('адрес ещё не настроен','address not set yet');
-  render(head(L('Пополнение','Deposit'),p.name+' · '+p.price+' '+p.per,stepChain)+
-   '<div class="co-dep-row"><span>'+L('Монета','Coin')+'</span><b>'+st.coin+'</b></div>'+
-   '<div class="co-dep-row"><span>'+L('Сеть','Network')+'</span><b>'+st.chain+'</b></div>'+
-   '<div class="co-dep-row"><span>'+L('Сумма','Amount')+'</span><b>'+p.price+' '+L('в экв.','in')+' '+st.coin+'</b></div>'+
-   '<div class="co-dep-row"><span>'+L('Заказ','Order')+'</span><b>'+oid+'</b></div>'+
-   '<div class="co-addr-lab">'+L('Адрес для пополнения','Deposit address')+'</div>'+
-   '<div class="co-addr"><code id="co-addr-v">'+shown+'</code>'+(have?'<button class="co-copy" id="co-copy">'+L('Копир.','Copy')+'</button>':'')+'</div>'+
-   (have?'<div id="co-qr" class="co-qr"></div>':'<div class="co-warn">'+L('⚠️ Кошелёк для этой сети ещё не подключён. Напишите в поддержку — оформим оплату и пришлём адрес вручную.','⚠️ Wallet for this network is not connected yet. Message support — we will complete the payment and send the address manually.')+'</div>')+
-   '<a class="co-tg" href="'+TG+'?text='+encodeURIComponent('ALTSR '+p.name+' '+p.price+' '+st.coin+'/'+st.chain+' '+oid)+'" target="_blank" rel="noreferrer">'+L('Я оплатил — подтвердить в Telegram','I paid — confirm via Telegram')+'</a>'+
-   '<div class="co-note">'+L('Доступ активируется вручную в течение нескольких минут после оплаты.','Access is activated manually within minutes after payment.')+'</div>',stepChain);
-  if(have){var cp=body.querySelector('#co-copy');if(cp)cp.onclick=function(){try{navigator.clipboard.writeText(addr);cp.textContent=L('Скопировано ✓','Copied ✓');}catch(e){}};
-   if(window.QRCode){try{new QRCode(body.querySelector('#co-qr'),{text:addr,width:150,height:150,colorDark:'#0a0f18',colorLight:'#ffffff'});}catch(e){}}}
+ function pay(k){var t=token();if(!t){stepAuth(k);return;}
+  var tier=TIER[k]||k;
+  render(head(L('Создаём счёт…','Creating invoice…'),'')+'<div class="co-note" style="margin-top:24px">'+L('Секунду — перенаправляем на страницу оплаты.','One moment — redirecting to the payment page.')+'</div>');
+  fetch('/api/billing/checkout',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({tier:tier})})
+   .then(function(r){if(r.status===401||r.status===403){stepAuth(k);throw 'auth';}return r.json();})
+   .then(function(d){if(d&&d.invoice_url){location.href=d.invoice_url;}else{stepMsg(L('Оплата недоступна','Payment unavailable'),L('Крипто-оплата временно недоступна. Напишите в поддержку — оформим вручную.','Crypto payment is temporarily unavailable. Message support and we will arrange it.'));}})
+   .catch(function(e){if(e!=='auth'){stepMsg(L('Ошибка','Error'),L('Не удалось создать счёт. Попробуйте позже или напишите в поддержку.','Could not create the invoice. Try again later or message support.'));}});
  }
  ov.addEventListener('click',function(e){if(e.target===ov)close();});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)close();});
