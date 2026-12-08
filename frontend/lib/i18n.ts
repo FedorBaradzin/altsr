@@ -4,11 +4,13 @@
 
 export type Lang = "ru" | "en";
 export const LANGS: Lang[] = ["ru", "en"];
-export const DEFAULT_LANG: Lang = "ru";
+export const DEFAULT_LANG: Lang = "en";
 export const LANG_COOKIE = "lang";
 
 export function normalizeLang(v: string | undefined | null): Lang {
-  return v === "en" ? "en" : "ru";
+  // Default is EN; RU only when explicitly selected (cookie) or set by
+  // the Accept-Language middleware on first visit.
+  return v === "ru" ? "ru" : "en";
 }
 
 type Dict = Record<string, string>;
