@@ -859,9 +859,9 @@ function dpWhy(t,li,title){return `<div class="why-t">${title}</div>
   <div class="why">${t.why.map(w=>`<div class="w"><span class="ck ${w[0]==='wn'?'wn':''}">${w[0]==='wn'?'!':'✓'}</span>${w[li+1]}</div>`).join('')}</div>`;}
 function dpBody(t){const li=lang==='ru'?0:1;const g=DT[lang]||DT.en;const canBuy=t.sig!=='avoid';const[,sl]=SG[t.sig];
  if(dpTab===1){const warns=t.why.filter(w=>w[0]==='wn').length;
-   return dpWhy(t,li,lang==='en'?'Risk checks':'Проверки рисков')+
-    `<div class="note" style="margin-top:12px">${warns?(lang==='en'?warns+' warning(s) · verdict '+VD[t.vd][1]:'Предупреждений: '+warns+' · вердикт '+VD[t.vd][1]):(lang==='en'?'No red flags · verdict '+VD[t.vd][1]:'Красных флагов нет · вердикт '+VD[t.vd][1])}</div>`;}
- if(dpTab===2){const rows=[[lang==='en'?'Price':'Цена',t.price],[lang==='en'?'Liquidity':'Ликвидность',t.liq],[lang==='en'?'Momentum 1h':'Моментум 1ч',t.mom],['Buy/Sell',t.bs+'/'+(100-t.bs)],[lang==='en'?'Chain':'Сеть',t.chain],[lang==='en'?'Age':'Возраст',t.age[li]],[lang==='en'?'Contract':'Контракт',t.addr]];
+   return dpWhy(t,li,lang!=='ru'?'Risk checks':'Проверки рисков')+
+    `<div class="note" style="margin-top:12px">${warns?(lang!=='ru'?warns+' warning(s) · verdict '+VD[t.vd][1]:'Предупреждений: '+warns+' · вердикт '+VD[t.vd][1]):(lang!=='ru'?'No red flags · verdict '+VD[t.vd][1]:'Красных флагов нет · вердикт '+VD[t.vd][1])}</div>`;}
+ if(dpTab===2){const rows=[[lang!=='ru'?'Price':'Цена',t.price],[lang!=='ru'?'Liquidity':'Ликвидность',t.liq],[lang!=='ru'?'Momentum 1h':'Моментум 1ч',t.mom],['Buy/Sell',t.bs+'/'+(100-t.bs)],[lang!=='ru'?'Chain':'Сеть',t.chain],[lang!=='ru'?'Age':'Возраст',t.age[li]],[lang!=='ru'?'Contract':'Контракт',t.addr]];
    return `<div class="dp-grid">${rows.map(r=>`<div class="dp-cell"><div class="dp-k">${r[0]}</div><div class="dp-v">${r[1]}</div></div>`).join('')}</div>`;}
  if(dpTab===3)return dpSig(t,g,canBuy,sl)+`<div style="font-size:13.5px;color:#cdd6e4;line-height:1.7">${t.ai[li]}</div>`;
  return dpSig(t,g,canBuy,sl)+`<div style="font-size:13px;color:#cdd6e4;line-height:1.6;margin-bottom:16px">${t.ai[li]}</div>`+dpWhy(t,li,g.whyT);}
@@ -934,7 +934,7 @@ window.addEventListener('scroll',()=>{let cur='radar';secs.forEach(s=>{if(s&&win
  const bumpEarn=a=>{const e=document.getElementById('earn');if(e){const cur=+e.textContent.replace(/[^0-9.]/g,'')+a;e.textContent='$'+Math.round(cur).toLocaleString('en-US');}};
  const SIGS=[['NOVA','#22D3EE','SOL'],['AERO','#22D3EE','BASE'],['MIND','#34D399','SOL'],['ORBT','#8B5CF6','ETH'],['CORE','#8B5CF6','ETH'],['FLUX','#34D399','BASE'],['HALO','#34D399','BASE'],['PULS','#22D3EE','BASE']];
  function popSignal(){const s=SIGS[Math.floor(Math.random()*SIGS.length)];const conf=58+Math.floor(Math.random()*36);const amt=Math.random()*190+35;
-   toast({ic:'🔒',bg:s[1],tn:'<span style="filter:blur(4px);letter-spacing:1px">$'+s[0]+'</span> · BUY '+conf+'%',ts:(lang==='en'?'Coin hidden — unlock radar':'Монета скрыта — открой радар'),amt:'+$'+amt.toFixed(0),accent:s[1]});bumpEarn(amt);}
+   toast({ic:'🔒',bg:s[1],tn:'<span style="filter:blur(4px);letter-spacing:1px">$'+s[0]+'</span> · BUY '+conf+'%',ts:(lang!=='ru'?'Coin hidden — unlock radar':'Монета скрыта — открой радар'),amt:'+$'+amt.toFixed(0),accent:s[1]});bumpEarn(amt);}
  if(!reduce){setTimeout(()=>{popSignal();setInterval(popSignal,5400);},2800);
    setInterval(()=>{if(document.hasFocus())bumpEarn(Math.floor(Math.random()*34+6));},3600);}
 const tg=()=>window.open('https://t.me/altsr_manager','_blank','noopener');
@@ -944,15 +944,15 @@ const help=()=>window.open('https://t.me/altsr_manager','_blank','noopener');
  const go=id=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});};
  document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b)return;const t=(b.textContent||'').toLowerCase();
    if(b.dataset.plan){window.openCheckout&&window.openCheckout(b.dataset.plan);return;}
-   if(t.includes('анализ')||t.includes('analysis')){toast({ic:'◆',bg:'#8B5CF6',tn:lang==='en'?'Full analysis':'Полный анализ',ts:lang==='en'?'Demo — token page would open':'Демо — открылась бы страница токена',accent:'#8B5CF6'});return;}
+   if(t.includes('анализ')||t.includes('analysis')){toast({ic:'◆',bg:'#8B5CF6',tn:lang!=='ru'?'Full analysis':'Полный анализ',ts:lang!=='ru'?'Demo — token page would open':'Демо — открылась бы страница токена',accent:'#8B5CF6'});return;}
    if(t.includes('радар бесплатно')||t.includes('radar free')||t.includes('altsr radar')){go('radar');return;}
    if(t.includes('результат')||t.includes('performance')){go('perf');return;}
-   if(t.includes('premium')){go('pricing');toast({ic:'◆',bg:'#34D399',tn:'PREMIUM',ts:lang==='en'?'Demo — checkout would open':'Демо — открылась бы оплата',accent:'#34D399'});return;}
-   if(t.includes('elite')||t.includes('ожидани')||t.includes('waitlist')){go('pricing');toast({ic:'👑',bg:'linear-gradient(135deg,#FBBF24,#f59e0b)',tn:'ELITE',ts:lang==='en'?'Added to waitlist (demo)':'Добавлено в лист ожидания (демо)',accent:'#FBBF24'});return;}
-   if(t.includes('разблок')||t.includes('unlock')){go('pricing');toast({ic:'🔓',bg:'#8B5CF6',tn:lang==='en'?'Full radar':'Полный радар',ts:lang==='en'?'Demo — upgrade to unlock':'Демо — откроется на платном тарифе',accent:'#8B5CF6'});return;}
+   if(t.includes('premium')){go('pricing');toast({ic:'◆',bg:'#34D399',tn:'PREMIUM',ts:lang!=='ru'?'Demo — checkout would open':'Демо — открылась бы оплата',accent:'#34D399'});return;}
+   if(t.includes('elite')||t.includes('ожидани')||t.includes('waitlist')){go('pricing');toast({ic:'👑',bg:'linear-gradient(135deg,#FBBF24,#f59e0b)',tn:'ELITE',ts:lang!=='ru'?'Added to waitlist (demo)':'Добавлено в лист ожидания (демо)',accent:'#FBBF24'});return;}
+   if(t.includes('разблок')||t.includes('unlock')){go('pricing');toast({ic:'🔓',bg:'#8B5CF6',tn:lang!=='ru'?'Full radar':'Полный радар',ts:lang!=='ru'?'Demo — upgrade to unlock':'Демо — откроется на платном тарифе',accent:'#8B5CF6'});return;}
    if(t.includes('войти')||t.includes('sign in')){location.href='/login';return;}
    if(t.includes('начать')||t.includes('get started')){location.href='/radar';return;}
-   toast({ic:'✦',bg:'#8B5CF6',tn:'ALTSR',ts:lang==='en'?'Demo action':'Демо-действие',accent:'#8B5CF6'});
+   toast({ic:'✦',bg:'#8B5CF6',tn:'ALTSR',ts:lang!=='ru'?'Demo action':'Демо-действие',accent:'#8B5CF6'});
  });
 })();
 
