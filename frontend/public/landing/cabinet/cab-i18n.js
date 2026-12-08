@@ -192,7 +192,14 @@
     "ALTSR — радар": { en: "ALTSR — radar", es: "ALTSR — radar", ar: "ALTSR — رادار", hi: "ALTSR — रडार" },
     "🔒 Ещё": { en: "🔒 More", es: "🔒 Más", ar: "🔒 المزيد", hi: "🔒 और" },
     "🔒 Ещё 30+ монет скрыто": { en: "🔒 30+ more coins hidden", es: "🔒 30+ monedas más ocultas", ar: "🔒 أكثر من 30 عملة مخفية", hi: "🔒 30+ और कॉइन छिपे" },
-    "График временно недоступен.": { en: "Chart temporarily unavailable.", es: "Gráfico temporalmente no disponible.", ar: "الرسم البياني غير متاح مؤقتاً.", hi: "चार्ट अस्थायी रूप से अनुपलब्ध." }
+    "График временно недоступен.": { en: "Chart temporarily unavailable.", es: "Gráfico temporalmente no disponible.", ar: "الرسم البياني غير متاح مؤقتاً.", hi: "चार्ट अस्थायी रूप से अनुपلब्ध." },
+    "ДЕМО": { en: "DEMO", es: "DEMO", ar: "تجريبي", hi: "डेमो" },
+    "Сканирование рынка": { en: "Market scanning", es: "Escaneo del mercado", ar: "مسح السوق", hi: "मार्केट स्कैन" },
+    "Дневной стоп / лимит": { en: "Daily stop / limit", es: "Stop / límite diario", ar: "إيقاف / حد يومي", hi: "दैनिक स्टॉप / सीमा" },
+    "сигналов — без лимита на Pro": { en: "signals — unlimited on Pro", es: "señales — sin límite en Pro", ar: "إشارات — بلا حد على Pro", hi: "सिग्नल — Pro पर असीमित" },
+    "монет в универсе": { en: "coins in universe", es: "monedas en el universo", ar: "عملات في الكون", hi: "ब्रह्मांड में कॉइन" },
+    "токенов/24ч · ДЕМО": { en: "tokens/24h · DEMO", es: "tokens/24h · DEMO", ar: "توكن/24س · تجريبي", hi: "टोकन/24घं · डेमो" },
+    "Автотрейд на бумаге · ДЕМО": { en: "Auto-trade on paper · DEMO", es: "Auto-trade en papel · DEMO", ar: "تداول آلي ورقي · تجريبي", hi: "पेपर पर ऑटो-ट्रेड · डेमो" }
   };
 
   // ---- regex patterns for dynamic text ----
@@ -209,7 +216,9 @@
     { re: /^(\d+)\s*сделок$/, f: function (m, l) { return { en: m[1] + " trades", es: m[1] + " operaciones", ar: m[1] + " صفقة", hi: m[1] + " ट्रेड" }[l]; } },
     { re: /^(\S+)\s*·\s*(\d+)\s*мин$/, f: function (m, l) { return m[1] + " · " + nUnit(m[2], l, "min"); } },
     { re: /^(\d+)\s*ч$/, f: function (m, l) { return nUnit(m[1], l, "h"); } },
-    { re: /^(\d+)\s*мин$/, f: function (m, l) { return nUnit(m[1], l, "min"); } }
+    { re: /^(\d+)\s*мин$/, f: function (m, l) { return nUnit(m[1], l, "min"); } },
+    { re: /^(.+?)\s*·\s*купить$/, f: function (m, l) { return m[1] + " · " + { en: "buy", es: "comprar", ar: "شراء", hi: "खरीदें" }[l]; } },
+    { re: /^\+?\s*сигналов — без лимита на Pro$/, f: function (m, l) { return { en: "+ signals — unlimited on Pro", es: "+ señales — sin límite en Pro", ar: "+ إشارات — بلا حد على Pro", hi: "+ सिग्नल — Pro पर असीमित" }[l]; } }
   ];
 
   // ---- translation core ----
@@ -218,6 +227,9 @@
     var d = D[key];
     if (d && d[l]) return d[l];
     for (var i = 0; i < PAT.length; i++) { var mm = key.match(PAT[i].re); if (mm) { var r = PAT[i].f(mm, l); if (r) return r; } }
+    // retry after stripping a leading decoration (· or +)
+    var m2 = key.match(/^([·+]\s*)(.+)$/);
+    if (m2) { var inner = lookup(m2[2], l); if (inner != null) return m2[1] + inner; }
     return null;
   }
   function translateText(node, l) {
