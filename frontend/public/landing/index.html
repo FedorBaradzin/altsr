@@ -305,6 +305,60 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-s
   .foot-in{gap:14px}
   .foot .fl{margin-left:0;gap:16px}
 }
+
+/* ===== mobile nav (hamburger) ===== */
+.nav-burger{display:none;background:#ffffff0d;border:1px solid var(--line);border-radius:10px;width:40px;height:40px;cursor:pointer;flex-direction:column;gap:4px;align-items:center;justify-content:center;flex:none}
+.nav-burger span{width:18px;height:2px;background:var(--text);border-radius:2px}
+.mobile-menu{position:fixed;top:0;right:0;bottom:0;width:min(84vw,320px);background:#0b1119;border-left:1px solid var(--line);z-index:140;transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding:74px 22px 24px;display:flex;flex-direction:column;gap:2px;overflow:auto}
+.mobile-menu.open{transform:none}
+.mm-backdrop{position:fixed;inset:0;background:rgba(3,5,10,.6);z-index:139;opacity:0;pointer-events:none;transition:opacity .25s}
+.mm-backdrop.open{opacity:1;pointer-events:auto}
+.mobile-menu a{color:var(--text);text-decoration:none;font-size:16px;font-weight:600;padding:14px 0;border-bottom:1px solid var(--line-soft)}
+.mm-lang{align-self:flex-start;margin-top:16px}
+.mm-actions{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.mm-actions .btn{width:100%;text-align:center;justify-content:center;padding:13px;font-size:14px}
+@media(max-width:820px){.nav-burger{display:flex}.nav-actions{display:none}.nav-links{display:none!important}}
+@media(min-width:821px){.mobile-menu,.mm-backdrop{display:none}}
+
+/* ===== mobile: hide clutter, tighten radar ===== */
+@media(max-width:700px){.tcard{display:none}}
+@media(max-width:600px){.rtable th:nth-child(5),.rtable td:nth-child(5){display:none}}
+
+/* ===== crypto checkout ===== */
+.co-overlay{position:fixed;inset:0;z-index:200;background:rgba(3,5,10,.74);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center}
+.co-overlay[hidden]{display:none}
+@media(min-width:620px){.co-overlay{align-items:center;padding:20px}}
+.co-modal{width:100%;max-width:440px;background:#0d1522;border:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px;max-height:94vh;overflow:auto;box-shadow:0 -20px 60px -20px #000}
+@media(min-width:620px){.co-modal{border-radius:20px}}
+.co-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;gap:10px}
+.co-title{font-family:'Manrope';font-size:19px;font-weight:700}
+.co-sub{font-size:12px;color:var(--muted);margin-top:3px}
+.co-back{background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;padding:0 0 6px;font-family:'Inter'}
+.co-x{background:#ffffff0d;border:none;color:var(--muted);width:32px;height:32px;border-radius:9px;cursor:pointer;font-size:14px;flex:none}
+.co-plan{display:flex;align-items:baseline;justify-content:space-between;background:#0b1119;border:1px solid var(--line-soft);border-radius:13px;padding:14px 16px;margin-bottom:16px}
+.co-plan-n{font-family:'Manrope';font-weight:700;font-size:15px;letter-spacing:.04em}
+.co-plan-p{font-family:'Manrope';font-weight:700;font-size:24px}.co-plan-p span{font-size:13px;color:var(--faint);font-weight:500;margin-left:3px}
+.co-pay-opts{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.co-opt{display:flex;align-items:center;gap:11px;background:#0c1320;border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--text);font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter';text-align:left}
+.co-opt.on{border-color:#34d39966;background:var(--em-dim)}
+.co-opt-dim{opacity:.45;cursor:not-allowed}
+.co-next,.co-tg{display:block;width:100%;text-align:center;background:linear-gradient(135deg,var(--emerald),#10b981);color:#042018;border:none;border-radius:12px;padding:14px;font-family:'Manrope';font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
+.co-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.co-cell{background:#0c1320;border:1px solid var(--line);border-radius:12px;padding:16px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);transition:border-color .15s}
+.co-cell:active{transform:scale(.97)}.co-cell:hover{border-color:#2c3a54}
+.co-coin-ic{width:40px;height:40px;border-radius:11px;background:var(--elevated);display:grid;place-items:center;font-family:'Manrope';font-weight:700;font-size:12px;color:var(--cyan)}
+.co-coin-n{font-size:12px;color:var(--muted)}
+.co-chain{font-family:'Manrope';font-weight:700;font-size:14px}
+.co-dep-row{display:flex;justify-content:space-between;font-size:13px;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.co-dep-row span{color:var(--muted)}
+.co-addr-lab{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin:16px 0 8px}
+.co-addr{display:flex;gap:8px;align-items:stretch}
+.co-addr code{flex:1;background:#0b1119;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:'JetBrains Mono';font-size:12px;word-break:break-all;color:var(--text)}
+.co-copy{background:var(--elevated);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:0 14px;font-size:12px;font-weight:600;cursor:pointer;flex:none}
+.co-qr{display:flex;justify-content:center;margin:16px auto 0;background:#fff;padding:10px;border-radius:12px;width:max-content}
+.co-warn{background:#1a160b;border:1px solid #fbbf2433;color:var(--warn);border-radius:10px;padding:12px;font-size:12.5px;margin:14px 0;line-height:1.5}
+.co-tg{margin-top:14px;background:linear-gradient(135deg,#22D3EE,#8B5CF6)}
+.co-note{font-size:11px;color:var(--faint);text-align:center;margin-top:12px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -330,7 +384,21 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-s
     <button class="btn btn-ghost" data-i="nav_signin">Войти</button>
     <button class="btn btn-primary" data-i="nav_start">Начать бесплатно</button>
   </div>
+  <button class="nav-burger" id="navBurger" aria-label="menu"><span></span><span></span><span></span></button>
 </div></nav>
+<div class="mm-backdrop" id="mmBackdrop"></div>
+<aside class="mobile-menu" id="mobileMenu">
+  <a href="#radar" data-i="nav_radar">Радар</a>
+  <a href="#how" data-i="nav_how">Как это работает</a>
+  <a href="#perf" data-i="nav_perf">Результаты</a>
+  <a href="#pricing" data-i="nav_pricing">Тарифы</a>
+  <a href="/blog" data-i="nav_blog">Блог</a>
+  <div class="lang-sw mm-lang"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
+  <div class="mm-actions">
+    <button class="btn btn-ghost" data-i="nav_signin">Войти</button>
+    <button class="btn btn-primary" data-i="nav_start">Начать бесплатно</button>
+  </div>
+</aside>
 
 <header class="hero"><div class="wrap"><div class="hero-grid">
   <div class="hero-copy">
@@ -390,7 +458,7 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-s
       <div class="lockrow">
         <div class="lic"><svg width="17" height="17" viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 7V5a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.4"/></svg></div>
         <div><div class="lt" data-i="lock_t">Ещё 200+ токенов в полной версии</div><div class="ls" data-i="lock_s">Полная лента, фильтры, история, алерты и расширенная аналитика</div></div>
-        <button class="btn btn-primary" data-i="lock_btn">Разблокировать полный радар</button>
+        <button class="btn btn-primary" data-plan="pro" data-i="lock_btn">Разблокировать полный радар</button>
       </div>
     </div>
     <div class="card reveal" id="detail"></div>
@@ -464,6 +532,7 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-s
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <script>
 /* =========== UNIVERSE WARP (site-wide infinity flight) =========== */
@@ -653,7 +722,7 @@ const PLANS={
  ]
 };
 
-let lang='ru',bill='mo',mode='paper',sel=0;
+let lang=(function(){try{var s=localStorage.getItem('altsr_lang');if(s==='ru'||s==='en')return s;}catch(e){}var n=(navigator.language||navigator.userLanguage||'en').toLowerCase();return n.indexOf('ru')===0?'ru':'en';})(),bill='mo',mode='paper',sel=0;
 const VD={pass:['vd-pass','PASS'],review:['vd-review','REVIEW'],block:['vd-block','BLOCK']};
 const SG={buy:['sg-buy','BUY'],watch:['sg-watch','WATCH'],avoid:['sg-avoid','AVOID']};
 const CK=`<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -737,12 +806,12 @@ function renderPrices(){document.getElementById('prices').innerHTML=PLANS[lang].
   <div class="tic" style="color:${c[0]};background:${c[1]};border:1px solid ${c[2]}">${PLAN_IC[p.k]}</div>
   <div class="pn"><b>${p.name}</b> ${p.n}</div><div class="pp">${pr}<small>${per}</small></div><div class="pd">${p.desc}</div>
   <ul>${p.li.map(x=>`<li>${CK}${x}</li>`).join('')}</ul>
-  <button class="btn ${p.feat?'btn-primary':'btn-ghost'}">${p.btn}</button>${p.soon?`<div class="soon">${p.soon}</div>`:''}</div>`}).join('')}
+  <button class="btn ${p.feat?'btn-primary':'btn-ghost'}" ${p.k!=='free'?`data-plan="${p.k}"`:''}>${p.btn}</button>${p.soon?`<div class="soon">${p.soon}</div>`:''}</div>`}).join('')}
 
 var tourFiles={ru:'/landing/altsr_tour_ru.mp4',en:'/landing/altsr_tour_en.mp4'};
 document.querySelectorAll('.perf-tabs button[data-vlang]').forEach(b=>b.addEventListener('click',()=>{var v=document.getElementById('tourVid'),s=document.getElementById('tourSrc');if(!v||!s)return;document.querySelectorAll('.perf-tabs button[data-vlang]').forEach(x=>x.classList.toggle('on',x===b));var was=!v.paused;s.src=tourFiles[b.dataset.vlang];v.load();if(was){v.play().catch(()=>{});}}));
 document.querySelectorAll('[data-bill]').forEach(b=>b.addEventListener('click',()=>{bill=b.dataset.bill;document.querySelectorAll('[data-bill]').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('billSave').style.display=bill==='yr'?'inline':'none';renderPrices()}));
-function setLang(l){lang=l;document.querySelectorAll('.lang-sw button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));applyStatic();renderTable();select(sel);renderSteps();renderPrices()}
+function setLang(l){lang=l;try{localStorage.setItem('altsr_lang',l)}catch(e){}document.querySelectorAll('.lang-sw button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));applyStatic();renderTable();select(sel);renderSteps();renderPrices()}
 document.querySelectorAll('.lang-sw button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
 
 
@@ -778,6 +847,7 @@ const help=()=>window.open('https://t.me/altsr_manager','_blank','noopener');
  document.getElementById('supHelp').addEventListener('click',help);
  const go=id=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});};
  document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b)return;const t=(b.textContent||'').toLowerCase();
+   if(b.dataset.plan){window.openCheckout&&window.openCheckout(b.dataset.plan);return;}
    if(t.includes('анализ')||t.includes('analysis')){toast({ic:'◆',bg:'#8B5CF6',tn:lang==='en'?'Full analysis':'Полный анализ',ts:lang==='en'?'Demo — token page would open':'Демо — открылась бы страница токена',accent:'#8B5CF6'});return;}
    if(t.includes('радар бесплатно')||t.includes('radar free')||t.includes('altsr radar')){go('radar');return;}
    if(t.includes('результат')||t.includes('performance')){go('perf');return;}
@@ -790,7 +860,7 @@ const help=()=>window.open('https://t.me/altsr_manager','_blank','noopener');
  });
 })();
 
-renderTable();select(0);renderSteps();renderPrices();applyStatic();
+renderTable();select(0);renderSteps();renderPrices();setLang(lang);
 </script>
 
 <!-- altsr-bands-v4: durable, baked into repo. TOP strip = real demo account (/api/public/paper). BOTTOM band = real scan metrics (/api/public/radar). Replacing the top strip's inner HTML drops id="m1"/id="earn", so the base random-increment intervals become no-ops (no fabricated numbers). -->
@@ -840,6 +910,80 @@ renderTable();select(0);renderSteps();renderPrices();applyStatic();
     fetch('/api/public/radar?cb='+Date.now()).then(function(r){return r.json();}).then(bottomScan).catch(function(){});
   }
   ensureBottom(); pull(); setInterval(pull,15000);
+})();
+</script>
+<div class="co-overlay" id="co" hidden><div class="co-modal" id="co-body"></div></div>
+<script>
+/* ===== mobile menu (hamburger) ===== */
+(function(){
+ var burger=document.getElementById('navBurger'),menu=document.getElementById('mobileMenu'),bd=document.getElementById('mmBackdrop');
+ if(!burger||!menu)return;
+ function set(open){menu.classList.toggle('open',open);bd.classList.toggle('open',open);document.body.style.overflow=open?'hidden':'';}
+ burger.addEventListener('click',function(){set(!menu.classList.contains('open'));});
+ bd.addEventListener('click',function(){set(false);});
+ menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+ menu.querySelectorAll('.mm-actions .btn').forEach(function(b){b.addEventListener('click',function(){set(false);});});
+})();
+
+/* ===== crypto checkout (plan -> crypto -> coin -> chain -> wallet) ===== */
+(function(){
+ var L=function(r,e){return lang==='en'?e:r;};
+ var COINS=[
+  {id:'USDT',name:'Tether',chains:['TRC20','ERC20','BEP20','SOL']},
+  {id:'USDC',name:'USD Coin',chains:['ERC20','BEP20','SOL','POLYGON']},
+  {id:'BTC',name:'Bitcoin',chains:['BTC']},
+  {id:'ETH',name:'Ethereum',chains:['ERC20','ARBITRUM']},
+  {id:'SOL',name:'Solana',chains:['SOL']},
+  {id:'BNB',name:'BNB',chains:['BEP20']},
+  {id:'TON',name:'Toncoin',chains:['TON']}
+ ];
+ /* ⚠️ ПОДСТАВЬ СЮДА РЕАЛЬНЫЕ АДРЕСА ПРИЁМА по каждой сети (строкой). Пусто => показываем просьбу написать в поддержку. */
+ var ADDR={TRC20:'',ERC20:'',BEP20:'',SOL:'',POLYGON:'',BTC:'',ARBITRUM:'',TON:''};
+ var TG='https://t.me/altsr_manager';
+ var st={plan:null,coin:null,chain:null};
+ var ov=document.getElementById('co'),body=document.getElementById('co-body');
+ function close(){ov.hidden=true;document.body.style.overflow='';}
+ function open(){ov.hidden=false;document.body.style.overflow='hidden';}
+ function render(html,backFn){body.innerHTML=html;var x=body.querySelector('.co-x');if(x)x.onclick=close;var bk=body.querySelector('.co-back');if(bk&&backFn)bk.onclick=backFn;}
+ function head(title,sub,hasBack){return '<div class="co-head"><div>'+(hasBack?'<button class="co-back">‹ '+L('Назад','Back')+'</button>':'')+'<div class="co-title">'+title+'</div>'+(sub?'<div class="co-sub">'+sub+'</div>':'')+'</div><button class="co-x" aria-label="close">✕</button></div>';}
+ function planInfo(k){var list=(typeof PLANS!=='undefined')?(PLANS[lang]||PLANS.ru):[];var p=(list||[]).find(function(x){return x.k===k;})||{};var pr=((typeof PRICE!=='undefined')&&PRICE[k])?PRICE[k][bill]:'';return {name:p.name||k.toUpperCase(),price:pr,per:bill==='yr'?L('/год','/yr'):L('/мес','/mo')};}
+ window.openCheckout=function(k){if(k==='free'){location.href='/radar';return;}st={plan:k,coin:null,chain:null};open();stepPlan();};
+ function stepPlan(){var p=planInfo(st.plan);
+  render(head(L('Оформление','Checkout'),'',false)+
+   '<div class="co-plan"><div class="co-plan-n">'+p.name+'</div><div class="co-plan-p">'+p.price+'<span>'+p.per+'</span></div></div>'+
+   '<div class="co-pay-opts"><button class="co-opt on"><span>🪙</span> '+L('Оплатить криптовалютой','Pay with crypto')+'</button>'+
+   '<button class="co-opt co-opt-dim" disabled><span>💳</span> '+L('Банковская карта (скоро)','Bank card (soon)')+'</button></div>'+
+   '<button class="co-next" id="co-next">'+L('Продолжить','Continue')+' →</button>',null);
+  body.querySelector('#co-next').onclick=stepCoin;
+ }
+ function stepCoin(){
+  render(head(L('Выберите монету','Choose coin'),L('Чем вы платите','What you pay with'),stepPlan)+
+   '<div class="co-grid">'+COINS.map(function(c){return '<button class="co-cell" data-coin="'+c.id+'"><div class="co-coin-ic">'+c.id+'</div><div class="co-coin-n">'+c.name+'</div></button>';}).join('')+'</div>',stepPlan);
+  body.querySelectorAll('[data-coin]').forEach(function(b){b.onclick=function(){st.coin=b.dataset.coin;stepChain();};});
+ }
+ function stepChain(){var c=COINS.find(function(x){return x.id===st.coin;})||{chains:[]};
+  render(head(L('Выберите сеть','Choose network'),st.coin,stepCoin)+
+   '<div class="co-grid">'+c.chains.map(function(ch){return '<button class="co-cell" data-chain="'+ch+'"><div class="co-chain">'+ch+'</div></button>';}).join('')+'</div>',stepCoin);
+  body.querySelectorAll('[data-chain]').forEach(function(b){b.onclick=function(){st.chain=b.dataset.chain;stepPay();};});
+ }
+ function stepPay(){var p=planInfo(st.plan);var addr=ADDR[st.chain]||'';var have=addr&&addr.length>6&&!/^YOUR_/.test(addr);
+  var oid='ALT-'+Date.now().toString(36).toUpperCase().slice(-6);
+  var shown=have?addr:L('адрес ещё не настроен','address not set yet');
+  render(head(L('Пополнение','Deposit'),p.name+' · '+p.price+' '+p.per,stepChain)+
+   '<div class="co-dep-row"><span>'+L('Монета','Coin')+'</span><b>'+st.coin+'</b></div>'+
+   '<div class="co-dep-row"><span>'+L('Сеть','Network')+'</span><b>'+st.chain+'</b></div>'+
+   '<div class="co-dep-row"><span>'+L('Сумма','Amount')+'</span><b>'+p.price+' '+L('в экв.','in')+' '+st.coin+'</b></div>'+
+   '<div class="co-dep-row"><span>'+L('Заказ','Order')+'</span><b>'+oid+'</b></div>'+
+   '<div class="co-addr-lab">'+L('Адрес для пополнения','Deposit address')+'</div>'+
+   '<div class="co-addr"><code id="co-addr-v">'+shown+'</code>'+(have?'<button class="co-copy" id="co-copy">'+L('Копир.','Copy')+'</button>':'')+'</div>'+
+   (have?'<div id="co-qr" class="co-qr"></div>':'<div class="co-warn">'+L('⚠️ Кошелёк для этой сети ещё не подключён. Напишите в поддержку — оформим оплату и пришлём адрес вручную.','⚠️ Wallet for this network is not connected yet. Message support — we will complete the payment and send the address manually.')+'</div>')+
+   '<a class="co-tg" href="'+TG+'?text='+encodeURIComponent('ALTSR '+p.name+' '+p.price+' '+st.coin+'/'+st.chain+' '+oid)+'" target="_blank" rel="noreferrer">'+L('Я оплатил — подтвердить в Telegram','I paid — confirm via Telegram')+'</a>'+
+   '<div class="co-note">'+L('Доступ активируется вручную в течение нескольких минут после оплаты.','Access is activated manually within minutes after payment.')+'</div>',stepChain);
+  if(have){var cp=body.querySelector('#co-copy');if(cp)cp.onclick=function(){try{navigator.clipboard.writeText(addr);cp.textContent=L('Скопировано ✓','Copied ✓');}catch(e){}};
+   if(window.QRCode){try{new QRCode(body.querySelector('#co-qr'),{text:addr,width:150,height:150,colorDark:'#0a0f18',colorLight:'#ffffff'});}catch(e){}}}
+ }
+ ov.addEventListener('click',function(e){if(e.target===ov)close();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)close();});
 })();
 </script>
 </body>
